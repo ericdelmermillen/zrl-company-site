@@ -1,21 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
-  <defs>
-    <linearGradient id="linear-gradient" y1="2.786" x2="1" y2="2.786" gradientUnits="objectBoundingBox">
-      <stop offset="0" stop-color="#ef7e25"/>
-      <stop offset="1" stop-color="#ca5128"/>
-    </linearGradient>
-  </defs>
-  <g id="Group_15" data-name="Group 15" transform="translate(-1624 -646)">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g id="Group_25" data-name="Group 25" transform="translate(-1624 -646)">
     <g id="Group_13" data-name="Group 13" transform="translate(-1887 -1246)">
       <rect id="Rectangle_1" data-name="Rectangle 1" width="256" height="256" rx="48" transform="translate(3511 1892)" fill="#091322"/>
     </g>
-    <g id="first-logo-variation-01-icon-color" transform="translate(1259.14 234)">
-      <g id="Layer_2" transform="translate(392.86 447)">
-        <g id="Group_1" data-name="Group 1" transform="translate(0)">
-          <path id="top-cap" d="M385.157,447h132.7c4.017,0,7.019,4.113,9.889,8.226l4.591,6.463c4.591,6.463,4.017,13.514-1.722,21.74L502.5,512.808l-3.443-5.876c-5.165-7.051-10.6-12.927-18.056-13.514a9.56,9.56,0,0,0-4.017-.587H418.444c-2.87,0-5.165-1.175-7.461-3.525l-28.121-31.729C379.418,453.464,380.566,447,385.157,447Z" transform="translate(-380.86 -447)" fill="#fff"/>
-          <path id="upper-diagonal" d="M1059.44,651.452c5.74-5.288,11.185-3.526,16.351,1.175l9.593,8.814c5.166,5.288,5.166,12.339.574,17.627l-56.243,56.994c-5.74,4.7-9.757,4.7-20.087,4.7a17.021,17.021,0,0,1-14.891-8.226c-2.87-3.525-2.87-8.813,1.148-12.926Z" transform="translate(-895.038 -614.435)" fill="#ef7e25"/>
-          <path id="lower-diagonal" d="M497.369,790.025c5.165-3.526,9.624-3.526,15.937-3.526h6.017c5.739.588,7.726,4.7,11.744,9.989,3.444,4.113,2.87,9.4-1.148,14.1l-72.888,79.322c-5.165,5.876-12.318,6.463-18.631.588l-8.887-6.463c-4.591-5.288-4.591-11.751,0-18.8Z" transform="translate(-420.328 -729.505)" fill="#fff"/>
-          <path id="bottom-cap" d="M733.2,1154c7.461,10.577,11.169,17.04,21.5,17.04h50.5c5.739,0,8.035,3.525,11.478,8.226l25.252,29.966c4.591,5.876,2.3,11.751-2.87,11.751H705.212c-7.461,0-12.185-5.876-12.185-13.515-.574-5.288,1.148-11.163,5.739-16.452L733.2,1154Z" transform="translate(-644.406 -1035.31)" fill="url(#linear-gradient)"/>
+    <g id="first-logo-variation-01-icon-color" transform="translate(1266.141 238)">
+      <g id="Layer_2" transform="translate(398.859 449)">
+        <g id="Group_1" data-name="Group 1" transform="translate(0 0)">
+          <path id="Union_1" data-name="Union 1" d="M17.62,153.04,7.98,146.9c-4.477-5.027-4.477-11.17,0-17.874L86.6,43.566H36.644c-2.8,0-5.035-1.117-7.273-3.352L1.951,10.053C-1.405,6.144-.285,0,4.19,0H133.579c3.916,0,6.844,3.909,9.642,7.819l4.476,6.144c4.478,6.144,3.918,12.847-1.678,20.666l-24.642,25.1L35.785,152.48a12.306,12.306,0,0,1-9.134,4.479A13.508,13.508,0,0,1,17.62,153.04Z" fill="#fff"/>
+          <path id="Union_2" data-name="Union 2" d="M11.984,148.1C4.71,148.1.1,142.368.1,134.919a19.643,19.643,0,0,1,2.452-11.543,11.124,11.124,0,0,1,2.47-3.765L109.991,3.157C115.586-2,120.9-.28,125.933,4.3,143.3,19.052,144.3,24.926,139.82,30.083L73.609,99.4h35.867c5.595,0,7.833,3.437,11.192,8.021l24.621,29.217c4.475,5.729,2.238,11.458-2.8,11.458Z" transform="translate(31.181 26.903)" fill="#ef7e25"/>
         </g>
       </g>
     </g>
