@@ -1,4 +1,4 @@
-import HeroSolution from "../HeroSolution/HeroSolution";
+import HeroSolution from "@/components/Hero/Hero";
 import "./Hero.scss";
 
 const Hero= () => {
@@ -11,11 +11,12 @@ const Hero= () => {
 
           <div className="hero__text">
             <h1 className="hero__heading">
-              <span className="hero__software">Software</span> Solutions
+              {/* <span className="hero__software">Software</span> Solutions */}
+              <span className="hero__software">Custom</span> Software
             </h1>
             <h2 className="hero__subheading">
               <span className="hero__for">
-                For{" "}
+                Built to{" "}
               </span>
               <br className="hero__break"></br>
               <HeroSolution />
