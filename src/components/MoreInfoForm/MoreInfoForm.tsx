@@ -23,6 +23,8 @@ import "./MoreInfoForm.scss";
 // need clearForm function
 // need state for formRequested: serve toast to tell user to check their email
 
+// add free text for the form: placeholder (Tell us about your project)
+
 const MoreInfoForm= () => {
   const { 
     // appIsLoading, 

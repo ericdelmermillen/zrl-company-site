@@ -1,4 +1,4 @@
-import HeroSolution from "@/components/Hero/Hero";
+import HeroSolution from "@/components/HeroSolution/HeroSolution";
 import "./Hero.scss";
 
 const Hero= () => {

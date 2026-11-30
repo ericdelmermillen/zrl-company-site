@@ -10,54 +10,78 @@ import { TbSettingsFilled } from "react-icons/tb";
 import detailsImg_1 from "@/assets/images/details-1.jpg";
 import detailsImg_2 from "@/assets/images/details-2.jpg";
 import solution_1 from "@/assets/images/solution-1.jpg";
+import solution_1a from "@/assets/images/solution-1a.jpeg";
+import solution_1b from "@/assets/images/solution-1b.jpeg";
+import solution_1c from "@/assets/images/solution-1c.jpeg";
 import solution_2 from "@/assets/images/solution-2.jpg";
+import solution_2a from "@/assets/images/solution-2a.jpeg";
+import solution_2b from "@/assets/images/solution-2b.jpeg";
 import solution_3 from "@/assets/images/solution-3.jpg";
+import solution_3a from "@/assets/images/solution-3a.jpeg";
+import solution_3b from "@/assets/images/solution-3b.jpeg";
+import solution_3c from "@/assets/images/solution-3c.jpeg";
+import solution_3d from "@/assets/images/solution-3d.jpeg";
+import solution_3e from "@/assets/images/solution-3e.jpeg";
 import solution_4 from "@/assets/images/solution-4.jpg";
+import solution_4a from "@/assets/images/solution-4a.jpeg";
+import solution_4b from "@/assets/images/solution-4b.jpeg";
 
 const moreInfoPoints: MoreInfoText[] = [
   {
-    titleShort: "Customized Solutions:",
-    titleFull: "Customized Solutions:",
-    description: "Our solutions are designed to meet your specific business needs, ensuring maximum efficiency and productivity."
+    titleShort: "Workflow Fit:",
+    titleFull: "Built Around Your Workflow:",
+    description: "Connect your software with the tools, CRMs, and payment systems you already use."
   },
   {
-    titleShort: "Seamless Integration:",
-    titleFull: "Seamless Integration:",
-    description: "We seamlessly integrate our software with your existing systems, minimizing disruptions and optimizing workflows."
-  }
+    titleShort: "Direct Collaboration::",
+    titleFull: "Direct Developer Collaboration:",
+    description: "Work directly with the developer designing, building, and deploying your application."
+  },
 ];
 
 const solutions: SolutionItem[] = [
     { 
-    img: solution_1,
-    shortTitle: "Brand & Product Design",
-    fullTitle: "Brand Identity & Product Design",
-    text: "We design visual identities and interface systems that keep your product consistent across software, web, and marketing touchpoints. Branding and UI work together to create clarity and trust.",
-    tag: "DESIGN",
+    // img: solution_1,
+    // img: solution_1a,
+    // img: solution_1b,
+    img: solution_1c,
+    shortTitle: "Custom Web Apps",
+    fullTitle: "Custom Web Applications",
+    text: "We design and build full-stack web apps from scratch—handling user authentication, database architecture, and clean interfaces so you launch with software you own outright.",
+    tag: "WEB APPS",
     alt: "Workspace showing a brand design system displayed on a desktop monitor, with color palettes, logo variations, and supporting materials arranged on a desk."
   },
-    { 
-    img: solution_2,
-    shortTitle: "Customer-Facing Apps",
-    fullTitle: "Customer-Facing Web Applications",
-    text: "We build modern web applications that help you engage customers and deliver clear, polished digital experiences. Interfaces are designed with usability, performance, and consistency in mind from the start.",
-    tag: "EXPERIENCE",
+  { 
+    // img: solution_2,
+    // img: solution_2a,
+    img: solution_2b,
+    shortTitle: "Rebuilds & Modernization",
+    fullTitle: "Rebuilds & Modernization",
+    text: "We re-architect slow, brittle, or outgrown web apps into fast, maintainable modern software—upgrading your stack without disrupting live users or losing data.",
+    tag: "MODERNIZATION",
     alt: "Person using a laptop and smartphone showing customer-facing web and mobile applications, with product browsing and ordering interfaces displayed on both screens."
   },
   { 
-    img: solution_3,
-    shortTitle: "Custom Internal Tools",
-    fullTitle: "Custom Internal Tools",
-    text: "We design and build internal tools that simplify workflows, reduce manual effort, and improve visibility across your business. From dashboards to admin interfaces, everything is shaped around how your team actually works.",
-    tag: "MANAGEMENT",
+    // img: solution_3,
+    // img: solution_3a,
+    // img: solution_3b,
+    // img: solution_3c,
+    // img: solution_3d,
+    img: solution_3e,
+    shortTitle: "Internal Tools",
+    fullTitle: "Internal Tools & Admin Systems",
+    text: "We design and build internal dashboards, admin panels, and operational tools that replace clunky spreadsheets, reduce manual entry, and fit how your team actually works.",
+    tag: "OPERATIONS",
     alt: "Internal business dashboard displayed on a desktop monitor, showing charts, task lists, and performance metrics in a modern workspace."
   },
   { 
-    img: solution_4,
+    // img: solution_4,
+    // img: solution_4a,
+    img: solution_4b,
     shortTitle: "Workflow Automation",
-    fullTitle: "Sales & Workflow Automation",
-    text: "We create focused tools that support sales workflows, automate repetitive tasks, and improve collaboration. The goal is to remove friction and give teams software they actually enjoy using.",
-    tag: "OPERATIONS",
+    fullTitle: "Workflow & System Automation",
+    text: "We automate repetitive business processes and connect your existing databases, payment systems, and third-party tools—eliminating manual handoffs and keeping data in sync.",
+    tag: "AUTOMATION",
     alt: "Desktop monitor displaying a sales and workflow automation dashboard with process flows, charts, and activity summaries in a modern workspace."
   }
 ];
