@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect, createContext } from "react";
 import { 
   type ChildrenProps, 
   type ModalContextValue,
   type ModalInput,
   type OpenModalOptions
 } from "@/typing/interfaces";
+import { useState, useRef, useEffect, createContext } from "react";
 import { type ModalType } from "@/typing/types";
 
 const MIN_LOADING_INTERVAL = parseInt(process.env.NEXT_PUBLIC_MIN_LOADING_INTERVAL || "250", 10);

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g id="Group_24" data-name="Group 24" transform="translate(-1624 -646)">
+    <g id="Group_13" data-name="Group 13" transform="translate(-1887 -1246)">
+      <rect id="Rectangle_1" data-name="Rectangle 1" width="256" height="256" rx="48" transform="translate(3511 1892)" fill="#091322"/>
+    </g>
+    <g id="first-logo-variation-01-icon-color" transform="translate(1264.14 235)">
+      <g id="Layer_2" transform="translate(392.86 447)">
+        <g id="Group_1" data-name="Group 1" transform="translate(-3)">
+          <path id="Union_1" data-name="Union 1" d="M-8452.38-526.03l-9.64-6.3c-4.477-5.156-4.477-11.457,0-18.333l78.617-87.65h-49.953c-2.8,0-5.035-1.146-7.273-3.438l-27.42-30.936c-3.356-4.01-2.236-10.311,2.239-10.311h129.389c3.916,0,6.844,4.01,9.642,8.019l4.476,6.3c4.478,6.3,3.918,13.177-1.678,21.2l-24.642,25.742-85.592,95.137c-2.644,3.008-5.821,4.594-9.134,4.594C-8446.348-522.009-8449.455-523.309-8452.38-526.03Z" transform="translate(8479 685)" fill="#fff"/>
+          <path id="Union_2" data-name="Union 2" d="M-8458.016-534.9c-7.274,0-11.881-5.729-11.881-13.178a19.643,19.643,0,0,1,2.452-11.543,11.124,11.124,0,0,1,2.47-3.765l104.966-116.454c5.595-5.157,10.905-3.437,15.941,1.146,17.365,14.749,18.364,20.622,13.888,25.78l-66.211,69.318h35.867c5.595,0,7.833,3.437,11.192,8.021l24.621,29.217c4.475,5.729,2.238,11.458-2.8,11.458Z" transform="translate(8514.302 715.935)" fill="#ef7e25"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

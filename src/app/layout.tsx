@@ -1,8 +1,8 @@
-import { Open_Sans, Poppins } from "next/font/google";
 import { type Metadata } from "next";
 import { type ChildrenProps } from "@/typing/interfaces";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { ModalContextProvider } from "@/contexts/ModalContext";
+import { openSans, poppins } from "@/fonts/fonts";
 import { ToastProvider } from "@/providers/ToastProvider";
 import ColorThemeWrapper from "@/components/ColorThemeWrapper/ColorThemeWrapper";
 import Footer from "@/components/Footer/Footer";
@@ -11,23 +11,6 @@ import Modal from "@/components/Modal/Modal";
 import Navbar from "@/components/Navbar/Navbar";
 import RouteWatcher from "@/components/RouteWatcher/RouteWatcher";
 import "./globals.scss";
-
-// may want to experiment with fonts from designer
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  variable: "--body-font",
-  fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
-  display: "swap"
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--heading-font",
-  fallback: ["Trebuchet MS", "Helvetica", "Arial", "sans-serif"],
-  display: "swap",
-});
 
 const RootLayout = ({ children }: Readonly<ChildrenProps>) => {
   return (
@@ -42,8 +25,8 @@ const RootLayout = ({ children }: Readonly<ChildrenProps>) => {
           <ColorThemeWrapper>
             <ModalContextProvider>
               <RouteWatcher />
-              <IsLoading />
               <ToastProvider />
+              <IsLoading />
               <Navbar />
               <Modal />
               <div className="app">
@@ -99,8 +82,6 @@ const metadata: Metadata = {
     follow: true,
   },
 };
-
-
 
 export default RootLayout;
 export { metadata };
