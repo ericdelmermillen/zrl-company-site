@@ -6,10 +6,11 @@
 	display: flex;
 	flex-direction: column;
 	margin-inline: auto;
-	max-width: min(90%, 32rem);
+	max-width: min(95%, 34rem);
+	max-width: 100%;
 
 	@media (min-width: vars.$medium-tablet) {
-		max-width: 80%;
+		max-width: 85%;
 	}
 
 	@media (min-width: vars.$desktop) {
@@ -53,10 +54,43 @@
 			max-height: 5rem;
 			min-height: 5rem;
 		}
+
+		// &--full-stack {
+		// 	fill: green;
+		// }
+
+		// &--database {
+		// 	fill: yellow;
+		// }
+
+		// &--api {
+		// 	fill: purple;
+		// }
+
+		// &--cloud {
+		// 	fill: pink;
+		// }
+
+		// &--security {
+		// 	fill: gray;
+		// }
+
+		// &--security {
+		// 	fill: beige;
+		// }
+
+		// &--responsive {
+		// 	fill: brown;
+		// }
+
+		// &--content {
+		// 	fill: blue;
+		// }
 	}
 
 	&__heading {
 		@include mx.cardTitleHeading;
+		max-width: 100%;
 	}
 
 	&__desc {

@@ -16,4 +16,12 @@
 	&__heading {
 		@include mx.sectionHeadingWithAccent;
 	}
+
+	&__lead {
+		@include mx.sectionLead;
+
+		@media (min-width: vars.$tablet) {
+			margin-inline: auto;
+		}
+	}
 }

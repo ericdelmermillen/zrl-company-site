@@ -3,6 +3,7 @@
 
 .solutions {
 	padding-top: var(--section-top-padding);
+	// background: var(--neutral-bg-2);
 
 	@media (min-width: vars.$tablet) {
 		padding-bottom: var(--section-bottom-padding);
@@ -22,13 +23,9 @@
 
 	&__lead {
 		@include mx.sectionLead;
-	}
-
-	&__lead-stem {
-		display: none;
 
 		@media (min-width: vars.$tablet) {
-			display: contents;
+			margin-inline: auto;
 		}
 	}
 

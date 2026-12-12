@@ -7,8 +7,12 @@ const Details = () => {
     <section className="details" id="details">
       <div className="details__inner">
         <h2 className="details__heading">
-          Details
+          {/* Details */}
+          Process
         </h2>
+        <p className="details__lead">
+          From First Call to Launch, and Beyond.
+        </p>
 
         {details.map(({ heading, lead, img, imgDesc, bullets }, idx) => (
           

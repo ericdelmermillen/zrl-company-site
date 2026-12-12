@@ -3,7 +3,17 @@ import { type Detail } from "@/typing/interfaces";
 import { type ExpertiseItem } from "@/typing/interfaces";
 import { type MoreInfoText } from "@/typing/interfaces";
 import { type SolutionItem } from "@/typing/interfaces";
-import { FaLightbulb, FaGlasses, FaGraduationCap, FaChartBar, FaCloud } from "react-icons/fa6";
+import { FaLightbulb, FaGlasses, FaGraduationCap, FaChartBar, FaCloud, FaPlug } from "react-icons/fa6";
+import { FaLayerGroup } from "react-icons/fa6";
+import { FaDatabase } from "react-icons/fa6";
+import { FaShieldHalved } from "react-icons/fa6";
+import { MdSecurity } from "react-icons/md";
+import { FaGaugeHigh } from "react-icons/fa6";
+import { MdSpeed } from "react-icons/md";
+import { FaMobileScreen } from "react-icons/fa6";
+import { FaUniversalAccess } from "react-icons/fa6";
+import { FaPenToSquare } from "react-icons/fa6";
+
 import { MdMonitor } from "react-icons/md";
 import { PiWifiMediumBold } from "react-icons/pi";
 import { TbSettingsFilled } from "react-icons/tb";
@@ -25,6 +35,8 @@ import solution_3e from "@/assets/images/solution-3e.jpeg";
 import solution_4 from "@/assets/images/solution-4.jpg";
 import solution_4a from "@/assets/images/solution-4a.jpeg";
 import solution_4b from "@/assets/images/solution-4b.jpeg";
+import process_8 from "@/assets/images/process_8.jpeg";
+import process_9 from "@/assets/images/process_9.jpeg";
 
 const moreInfoPoints: MoreInfoText[] = [
   {
@@ -88,91 +100,104 @@ const solutions: SolutionItem[] = [
 
 const details: Detail[] = [
   {
-    heading: "Evaluation & Deployment",
-    lead: "We offer comprehensive evaluation and deployment services to ensure a smooth and successful implementation of our software solutions.",
+    heading: "Plan & Build",
+    lead: "Every project starts with understanding how your business actually runs. From there, we plan the right solution and build it with you, not just for you.",
     bullets: [
       {
-        headingShort: "Evaluation:",
-        headingFull: "Evaluation & Deployment:",
-        blurb: "We tailor our solutions to align with your unique business needs",
+        headingShort: "Discovery First:",
+        headingFull: "Discovery First:",
+        blurb: "We map your workflows, tools and goals before writing any code, so scope, timeline and cost are clear from the start.",
       },
       {
-        headingShort: "Integration:",
-        headingFull: "Seamless Integration:",
-        blurb: "Our team ensures smooth integration of the software into your existing infrastructure, minimizing disruptions",
+        headingShort: "Built With Your Input:",
+        headingFull: "Built With Your Input:",
+        blurb: "Regular check-ins and early access to working software mean you give feedback while it's taking shape, not after it's finished.",
       },
     ],
-    img: detailsImg_1,
+    // img: detailsImg_1,
+    img: process_8,
     imgDesc: "description of first details image"
   },
   {
-    heading: "Maintenance & Support",
-    lead: "We provide comprehensive maintenance and support services to ensure the smooth and uninterrupted operation of your software solutions.",
+    heading: "Launch & Support",
+    lead: "Launch is a milestone, not the finish line. We get your software live with minimal disruption and stay available to keep it running and improving.",
     bullets: [
       {
-        headingShort: "Active Maintenance:",
-        headingFull: "Proactive Maintenance:",
-        blurb: "We proactively monitor and maintain your software solutions to prevent issues and optimize performance.",
+        headingShort: "Smooth Rollout:",
+        headingFull: "Smooth Rollout:",
+        blurb: "We deploy into your existing setup, carefully migrate your data, and make sure your team is ready on day one.",
       },
       {
-        headingShort: "Timely Updates:",
-        headingFull: "Timely Updates:",
-        blurb: "We ensure your software is up to date with the latest features, security patches, and enhancements.",
+        headingShort: "Ongoing Support:",
+        headingFull: "Ongoing Support:",
+        blurb: "Optional support plans cover fixes, security updates and new features as your business grows.",
       },
     ],
-    img: detailsImg_2,
+    // img: detailsImg_2,
+    img: process_9,
     imgDesc: "description of second details image"
   }
 ];
 
 const expertise: ExpertiseItem[] = [
   {
-    Icon: FaLightbulb,
-    iconClassModifier: "bulb",
-    name: "Flexible Services",
-    desc: "We adapt to your needs with agile, scalable, and cost-effective solutions tailored to your business."
+    // Icon: FaLightbulb,
+    Icon: FaLayerGroup,
+    iconClassModifier: "full-stack",
+    name: "Full-Stack Development",
+    desc: "Every layer, from database to interface, built to work together with one point of contact."
   },
   {
-    Icon: MdMonitor,
-    iconClassModifier: "monitor",
-    name: "Modern Web Apps",
-    desc: "We build responsive, high-performance web applications that provide a seamless user experience across all devices."
+    // Icon: MdMonitor,
+    Icon: FaDatabase,
+    iconClassModifier: "database",
+    name: "Database Design",
+    desc: "Data structured to be fast, accurate and reliable as your records and your users grow."
   },
   {
-    Icon: PiWifiMediumBold,
-    iconClassModifier: "wifi",
-    name: "Connectivity",
-    desc: "We ensure your systems are connected, secure, and efficient through smart integrations and APIs."
+    // Icon: PiWifiMediumBold,
+    Icon: FaPlug,
+    iconClassModifier: "api",
+    name: "Integrations & APIs",
+    desc: "Your CRM, payment provider and third-party tools, connected so data flows without retyping."
   },
   {
-    Icon: TbSettingsFilled,
-    iconClassModifier: "settings",
-    name: "Automation",
-    desc: "We streamline operations by automating repetitive processes to boost productivity and reduce costs."
-  },
-  {
-    Icon: FaGlasses,
-    iconClassModifier: "glasses",
-    name: "Insight & Strategy",
-    desc: "We analyze and interpret data to give you clear insights for smarter decision-making."
-  },
-  {
-    Icon: FaGraduationCap,
-    iconClassModifier: "learning",
-    name: "Continuous Learning",
-    desc: "Our team constantly evolves with the latest technologies to deliver innovative solutions."
-  },
-  {
-    Icon: FaChartBar,
-    iconClassModifier: "analytics",
-    name: "Data Analytics",
-    desc: "We turn raw data into actionable insights that drive measurable results."
-  },
-  {
+    // Icon: TbSettingsFilled,
     Icon: FaCloud,
     iconClassModifier: "cloud",
-    name: "Cloud Solutions",
-    desc: "We architect scalable cloud solutions that support your business growth and resilience."
+    name: "Cloud Deployment",
+    desc: "Reliable hosting, automated deployments and backups that keep your software up and safe."
+  },
+  {
+    // Icon: FaGlasses,
+    // Icon: FaShieldHalved,
+    Icon: MdSecurity,
+    iconClassModifier: "security",
+    name: "Access Control",
+    desc: "Secure logins, user permissions and protected data, built in from the start, not bolted on."
+  },
+  {
+    // Icon: FaGraduationCap,
+    // Icon: FaGaugeHigh,
+    Icon: MdSpeed,
+    iconClassModifier: "performance",
+    name: "Performance",
+    desc: "Fast pages and lean code today, with architecture ready for continuous user growth."
+  },
+  {
+    // Icon: FaChartBar,
+    Icon: FaMobileScreen,
+    iconClassModifier: "responsive",
+    name: "Responsive Interfaces",
+    desc: "intuitive and responsive layouts that look and work equally well on any desktop, tablet or phone."
+  },
+  {
+    // Icon: FaCloud,
+    // Icon: FaUniversalAccess,
+    Icon: FaPenToSquare,
+    iconClassModifier: "content",
+    name: "Content Management",
+    desc: "Intuitive admin tools that let you update your content and data without calling a developer."
   }
 ];
 

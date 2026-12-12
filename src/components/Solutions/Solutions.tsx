@@ -10,7 +10,7 @@ const Solutions = () => {
           Solutions
         </h2>
         <p className="solutions__lead">
-          <span className="solutions__lead-stem">We Design and Build </span> Custom Software Tailored to Your Needs
+          Software Built to Automate, Scale, and Simplify
         </p>
 
         <div className="solutions__container">
