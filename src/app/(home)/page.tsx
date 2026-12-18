@@ -26,7 +26,7 @@ const HomePage = () => {
             <Details sectionNumber={++sectionNumber}/>
             <Expertise sectionNumber={++sectionNumber}/>
             <Values sectionNumber={++sectionNumber}/>
-            <Subscribe />
+            <Subscribe sectionNumber={++sectionNumber}/>
           </div>
         </main>
       </div>
