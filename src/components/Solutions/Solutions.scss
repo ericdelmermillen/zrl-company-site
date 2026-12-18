@@ -2,7 +2,19 @@
 @use "../../partials/_mixins" as mx;
 
 .solutions {
-	padding-top: var(--section-top-padding);
+	@include mx.pageSection;
+	& {
+		padding-bottom: var(--section-bottom-padding);
+		padding-top: var(--section-top-padding);
+
+		&--odd {
+			background: var(--neutral-bg-1);
+		}
+
+		&--even {
+			background: var(--neutral-bg-2);
+		}
+	}
 	// background: var(--neutral-bg-2);
 
 	@media (min-width: vars.$tablet) {

@@ -2,9 +2,20 @@
 @use "../../partials/_mixins" as mx;
 
 .moreInfo {
-	padding-bottom: var(--section-bottom-padding);
-	padding-top: var(--section-top-padding);
-	width: 100%;
+	@include mx.pageSection;
+	& {
+		padding-bottom: var(--section-bottom-padding);
+		padding-top: var(--section-top-padding);
+		width: 100%;
+
+		&--odd {
+			background: var(--neutral-bg-1);
+		}
+
+		&--even {
+			background: var(--neutral-bg-2);
+		}
+	}
 
 	&__inner {
 		display: flex;

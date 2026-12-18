@@ -2,10 +2,21 @@
 @use "../../partials/_mixins" as mx;
 
 .subscribe {
-	align-items: center;
-	display: flex;
-	flex-direction: column;
-	padding-top: var(--section-top-padding);
+	@include mx.pageSection;
+	& {
+		align-items: center;
+		display: flex;
+		flex-direction: column;
+		padding-top: var(--section-top-padding);
+
+		&--odd {
+			background: var(--neutral-bg-1);
+		}
+
+		&--even {
+			background: var(--neutral-bg-2);
+		}
+	}
 
 	&__inner {
 		display: flex;

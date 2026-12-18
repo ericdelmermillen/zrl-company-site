@@ -1,7 +1,10 @@
 "use client";
 
 import { type ChangeEvent, type SyntheticEvent, useState } from "react";
-import { type OpenModalOptions } from "@/typing/interfaces";
+import { 
+  type OpenModalOptions, 
+  type NumberedPageSection 
+} from "@/typing/interfaces";
 import { 
   // useAppContext, 
   useModalContext } from "@/hooks/hooks";
@@ -11,7 +14,7 @@ import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./Subscribe.scss";
 
-const Subscribe = () => {
+const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
   // const { 
   //   setAppIsLoading
   // } = useAppContext();
@@ -83,8 +86,12 @@ const Subscribe = () => {
     handleOpenModal(modalOptions);
   };
 
+  const sectionClass = sectionNumber % 2 === 0
+    ? "subscribe subscribe--even"
+    : "subscribe subscribe--odd";
+
   return (
-    <div className="subscribe">
+    <div className={sectionClass}>
       <div className="subscribe__inner">
 
         <h2 className="subscribe__heading">

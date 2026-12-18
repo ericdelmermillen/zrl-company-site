@@ -1,10 +1,15 @@
+import { type NumberedPageSection } from "@/typing/interfaces";
 import Detail from "@/components/Detail/Detail";
 import { details } from "@/textCopy/textCopyHome";
 import "./Details.scss";
 
-const Details = () => {
+const Details = ({ sectionNumber }: NumberedPageSection) => {
+  const sectionClass = sectionNumber % 2 === 0
+    ? "details details--even"
+    : "details details--odd";
+  
   return (
-    <section className="details" id="details">
+    <section id="details" className={sectionClass}>
       <div className="details__inner">
         <h2 className="details__heading">
           {/* Details */}

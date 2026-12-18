@@ -1,10 +1,15 @@
 import { solutions } from "@/textCopy/textCopyHome";
 import Solution from "@/components/Solution/Solution";
 import "./Solutions.scss";
+import { NumberedPageSection } from "@/typing/interfaces";
 
-const Solutions = () => {
+const Solutions = ({ sectionNumber }: NumberedPageSection) => {
+  const sectionClass = sectionNumber % 2 === 0
+    ? "solutions solutions--even"
+    : "solutions solutions--odd";
+
   return (
-    <section className="solutions" id="solutions">
+    <section id="solutions" className={sectionClass}>
       <div className="solutions__inner">
         <h2 className="solutions__heading">
           Solutions

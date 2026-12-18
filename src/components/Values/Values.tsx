@@ -1,3 +1,4 @@
+import { type NumberedPageSection } from "@/typing/interfaces";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
 import { values } from "@/textCopy/textCopyHome";
 import "./Values.scss";
@@ -10,7 +11,7 @@ const embedUrl = YOUTUBE_VIDEO_ID
 
 // console.log(YOUTUBE_VIDEO_ID)
 
-const Values = () => {
+const Values = ({ sectionNumber }: NumberedPageSection) => {
   return (
     <div id="values" className="values" >
       <div className="values__inner">

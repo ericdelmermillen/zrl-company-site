@@ -76,6 +76,10 @@ interface ClientLinkProps {
   scroll?: boolean;
 }
 
+interface NumberedPageSection {
+  sectionNumber: number;
+}
+
 interface Social {
   name: string;
   href: string;
@@ -213,6 +217,7 @@ export {
   type UseOutsideClickProps,
   type NavOption,
   type NavItemProps,
+  type NumberedPageSection,
   type ClientLinkProps,
   type Social,
   type IconProps,
