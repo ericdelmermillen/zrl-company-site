@@ -12,16 +12,20 @@ const embedUrl = YOUTUBE_VIDEO_ID
 // console.log(YOUTUBE_VIDEO_ID)
 
 const Values = ({ sectionNumber }: NumberedPageSection) => {
+    const sectionClass = sectionNumber % 2 === 0
+    ? "values values--even"
+    : "values values--odd";
+
   return (
-    <div id="values" className="values" >
+    <div id="values" className={sectionClass}>
       <div className="values__inner">
         <h2 className="values__heading">
           Values
         </h2>
 
-        <h3 className="values__lead">
-          We have the best most valuable corporate values you guys -- you won't even believe it you guys.
-        </h3>
+        <p className="values__lead">
+          The Promises Behind Every Project
+        </p>
 
         {embedUrl && (
           <div className="values__video-container">

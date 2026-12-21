@@ -16,7 +16,7 @@ const Hero= () => {
             </h1>
             <h2 className="hero__subheading">
               <span className="hero__for">
-                Built to{" "}
+                Built To{" "}
               </span>
               <br className="hero__break"></br>
               <HeroSolution />

@@ -1,10 +1,7 @@
 "use client";
 
 import { type ChangeEvent, type SyntheticEvent, useState } from "react";
-import { 
-  type OpenModalOptions, 
-  type NumberedPageSection 
-} from "@/typing/interfaces";
+import { type OpenModalOptions, type NumberedPageSection } from "@/typing/interfaces";
 import { 
   // useAppContext, 
   useModalContext } from "@/hooks/hooks";
@@ -23,7 +20,7 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);
   const [ email, setEmail ] = useState<string>("");
   const [ emailIsValid, setEmailIsValid ] = useState<boolean>(true);
-  const [ agreeToPrivacy, setAgreeToPrivacy ] = useState<boolean>(true);
+  const [ agreeToPrivacy, setAgreeToPrivacy ] = useState<boolean>(false);
   const [ componentIsLoading, setComponentIsLoading ] = useState<boolean>(false);
 
   const handleEmailChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
@@ -95,10 +92,10 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
       <div className="subscribe__inner">
 
         <h2 className="subscribe__heading">
-          Subscribe & Follow
+          Stay In The Loop
         </h2>
         <p className="subscribe__lead">
-          Stay updated with our latest news and announcements. Subscribe to our newsletter and follow us on social media for valuable insights and exciting updates.
+          Tips on automation, internal tools and modern web apps, plus the occasional project update. No spam, unsubscribe anytime.
         </p>
 
         <form className="subscribe__form" onSubmit={handleSubmit}>
@@ -127,7 +124,7 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
                 className={`subscribe__submit ${!agreeToPrivacy || componentIsLoading ? "disabled" : ""}`.trim()}
                 type="submit"
               >
-                SUBMIT
+                SUBSCRIBE
               </button>
 
             </div>

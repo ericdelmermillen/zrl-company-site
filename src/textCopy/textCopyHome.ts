@@ -203,19 +203,19 @@ const expertise: ExpertiseItem[] = [
 
 const values: Bullet[] = [
   {
-    headingShort: "Corporate Value One", 
-    headingFull: "Longer Corporate Value One", 
-    blurb: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus qui ad totam temporibus fuga officiis?" 
+    headingShort: "No Surprises", 
+    headingFull: "No Surprises", 
+    blurb: "Honest estimates, plain-language updates and early warnings, so you always know where things stand." 
   },
   {
-    headingShort: "Corporate Value Two", 
-    headingFull: "Longer Corporate Value Two", 
-    blurb: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus qui ad totam temporibus fuga officiis?" 
+    headingShort: "Only What You Need", 
+    headingFull: "Only What You Need", 
+    blurb: "We build what solves the problem, not what pads the invoice, and tell you when simpler is better." 
   },
   {
-    headingShort: "Corporate Value Three", 
-    headingFull: "Longer Corporate Value Three", 
-    blurb: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus qui ad totam temporibus fuga officiis?" 
+    headingShort: "Yours to Keep", 
+    headingFull: "Yours to Keep", 
+    blurb: "Your code, your data and your accounts belong to you, so you're never locked in or left stranded." 
   }
 ];
 

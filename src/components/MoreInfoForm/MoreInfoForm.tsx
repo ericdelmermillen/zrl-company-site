@@ -34,7 +34,7 @@ const MoreInfoForm= () => {
   const [ name, setName ] = useState<string>("");
   const [ email, setEmail ] = useState<string>("");
   const [ phone, setPhone ] = useState<string>("");
-  const [ agreeToNewsletter, setAgreeToNewsletter ] = useState<boolean>(true);
+  const [ agreeToNewsletter, setAgreeToNewsletter ] = useState<boolean>(false);
   const [ agreeToTerms, setAgreeToTerms ] = useState<boolean>(true);
 
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);

@@ -12,6 +12,8 @@ import Navbar from "@/components/Navbar/Navbar";
 import RouteWatcher from "@/components/RouteWatcher/RouteWatcher";
 import "./globals.scss";
 
+// *** need page for newsletter subscribe confirmation and unsubscribe (?)
+
 const RootLayout = ({ children }: Readonly<ChildrenProps>) => {
   return (
     <html 

@@ -32,7 +32,10 @@
 		@include mx.sectionLead;
 		& {
 			margin-bottom: 2rem;
-			text-align: center;
+
+			@media (min-width: vars.$tablet) {
+				margin-inline: auto;
+			}
 		}
 	}
 
