@@ -114,17 +114,13 @@
 		@media (min-width: vars.$medium-tablet) {
 			@include mx.button;
 			& {
-				border-radius: 0;
+				border-radius: var(--border-radius-general);
 				height: 3rem;
 				margin-block: 0;
-				max-width: 6rem;
 				padding-block: 0;
-				width: 6rem;
-
-				@media (min-width: vars.$tablet) {
-					max-width: 8rem;
-					width: 8rem;
-				}
+				padding-inline: 1rem;
+				padding-inline: 1.5rem;
+				width: fit-content;
 			}
 		}
 	}

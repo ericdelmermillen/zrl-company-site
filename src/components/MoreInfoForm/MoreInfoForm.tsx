@@ -35,7 +35,7 @@ const MoreInfoForm= () => {
   const [ email, setEmail ] = useState<string>("");
   const [ phone, setPhone ] = useState<string>("");
   const [ agreeToNewsletter, setAgreeToNewsletter ] = useState<boolean>(false);
-  const [ agreeToTerms, setAgreeToTerms ] = useState<boolean>(true);
+  const [ agreeToTerms, setAgreeToTerms ] = useState<boolean>(false);
 
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);
 
@@ -49,17 +49,6 @@ const MoreInfoForm= () => {
 
   const checkboxItems: CheckboxItem[] = [
     {
-      key: "agreeToNewsletter",
-      labelId: "moreInfoFormNewsletter",
-      labelText: "Newsletter",
-      modalType: "newsletter",
-      spanStub: "Subscribe to our ",
-      spanLinkText: "Newsletter",
-      isChecked: agreeToNewsletter,
-      setIsChecked: setAgreeToNewsletter,
-      isValid: true,
-    },
-    {
       key: "agreeToTerms",
       labelId: "moreInfoFormTerms",
       labelText: "Terms",
@@ -69,6 +58,17 @@ const MoreInfoForm= () => {
       isChecked: agreeToTerms,
       setIsChecked: setAgreeToTerms,
       isValid: initialFormCheck ? agreeToTerms : true
+    },
+    {
+      key: "agreeToNewsletter",
+      labelId: "moreInfoFormNewsletter",
+      labelText: "Newsletter",
+      modalType: "newsletter",
+      spanStub: "Subscribe to our ",
+      spanLinkText: "Newsletter",
+      isChecked: agreeToNewsletter,
+      setIsChecked: setAgreeToNewsletter,
+      isValid: true,
     },
   ];
 

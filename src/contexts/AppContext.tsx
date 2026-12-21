@@ -28,7 +28,7 @@ const AppContextProvider = ({ children }: ChildrenProps) => {
   const router = useRouter();
 
   const [ appIsLoading, setAppIsLoading ] = useState<boolean>(true);
-  const [ isLoggedIn, setIsLoggedIn ] = useState<boolean>(!false);
+  const [ isLoggedIn, setIsLoggedIn ] = useState<boolean>(false);
   const [ showDropdownNav, setShowDropdownNav ] = useState<boolean>(false);
   const [ scrollYPos, setScrollYPos ] = useState<number>(0);
 
