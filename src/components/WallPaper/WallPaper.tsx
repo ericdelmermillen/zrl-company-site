@@ -2,9 +2,9 @@
 
 import { useTheme } from "next-themes";
 import { useState, useEffect, memo } from "react";
-import { type WallPaperProps } from "@/typing/interfaces";
 import { type ColorMode } from "@/typing/types";
 import { type IconType } from "react-icons";
+import { type WallPaperProps } from "@/typing/interfaces";
 import { 
   ADMIN_ICON_OPTIONS,
   DEFAULT_ICON_OPTIONS,

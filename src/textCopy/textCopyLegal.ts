@@ -13,6 +13,10 @@ const PRIVACY_POLICY_TEXT = `
 
   Inquiry Information: details you submit through contact forms, service inquiries, or email communications
 
+  Newsletter Information: your email address, your subscription status, and records of when you subscribed, confirmed, or unsubscribed
+
+  Email Engagement Data: information about how you interact with our newsletter, such as whether and when you open an email, which links you click, and related technical information
+
   Usage Data: information about how you interact with our website, such as IP address, browser type, device information, pages visited, referring pages, and time spent on pages
 
   We collect this information when you:
@@ -20,6 +24,8 @@ const PRIVACY_POLICY_TEXT = `
   fill out forms on our website
 
   subscribe to our newsletter or other communications
+
+  open or click links in our newsletter emails
 
   request information about our services
 
@@ -35,7 +41,11 @@ const PRIVACY_POLICY_TEXT = `
 
   to provide customer support
 
+  to confirm and manage your newsletter subscription
+
   to send newsletters or marketing communications where you have consented or where otherwise permitted by law
+
+  to understand how our newsletters perform and improve their content
 
   to operate, maintain, and improve our website and services
 
@@ -59,7 +69,7 @@ const PRIVACY_POLICY_TEXT = `
 
   We may share your information in the following circumstances:
 
-  Service Providers: with trusted third-party service providers that help us operate our website or business, such as hosting and email delivery providers
+  Service Providers: with trusted third-party service providers that help us operate our website or business, such as hosting, email delivery, and newsletter management providers
 
   Contractors and Advisors: with individuals or organizations performing services on our behalf, subject to appropriate confidentiality and security obligations
 
@@ -73,13 +83,17 @@ const PRIVACY_POLICY_TEXT = `
 
   Hosting: Amazon Web Services (AWS)
 
-  Email Services: Resend
+  Inquiry and Transactional Emails: Resend
+
+  Newsletter Subscriptions and Delivery: Brevo
+
+  When you subscribe to our newsletter, your email address is sent to Brevo, which sends the confirmation email, stores your subscription information, delivers our newsletters, processes unsubscribe requests, and provides us with email engagement data.
 
   These service providers may process personal information on our behalf in accordance with their own terms and privacy practices. We take reasonable steps to ensure such providers handle personal information appropriately.
 
   7. International Data Transfers:
 
-  We are based in Canada, but some of our service providers may store or process personal information outside your province or outside Canada, including in the United States or other jurisdictions.
+  We are based in Canada, but some of our service providers may store or process personal information outside your province or outside Canada, including in the United States, the European Union, or other jurisdictions.
 
   As a result, your personal information may be subject to the laws of those jurisdictions and may be accessible to courts, law enforcement, or regulatory authorities in those locations. Where appropriate, we use reasonable contractual and organizational safeguards to protect personal information handled by service providers.
 
@@ -97,16 +111,17 @@ const PRIVACY_POLICY_TEXT = `
 
   file a complaint with an applicable privacy regulator
 
-  If you would like to exercise any of these rights, contact us at privacy@zidgyroadlabs.com
-  .
+  If you would like to exercise any of these rights, contact us at privacy@zidgyroadlabs.com.
 
   9. Marketing Communications:
 
   Where required by law, we will obtain your consent before sending you commercial electronic messages.
 
+  When you sign up for our newsletter, we will send you an email asking you to confirm your subscription. You will not be added to our newsletter list until you click the confirmation link in that email.
+
   You can unsubscribe from marketing emails at any time by:
 
-  clicking the unsubscribe link in the email, where available
+  clicking the unsubscribe link included in every newsletter
 
   contacting us at privacy@zidgyroadlabs.com
 
@@ -120,7 +135,7 @@ const PRIVACY_POLICY_TEXT = `
 
   Contact and inquiry information: retained for as long as reasonably necessary to respond to and manage your inquiry and for related business recordkeeping
 
-  Marketing subscription information: retained until you unsubscribe or withdraw consent, and for a reasonable period afterward where necessary for compliance purposes
+  Marketing subscription information: retained until you unsubscribe or withdraw consent, and afterward as reasonably necessary to keep a record of your consent and make sure we do not email you again
 
   Usage data and technical logs: retained for a limited period as needed for website operation, security, troubleshooting, and analytics
 
@@ -142,6 +157,8 @@ const PRIVACY_POLICY_TEXT = `
 
   You can control cookies through your browser settings. Disabling certain cookies may affect how the website functions.
 
+  Our newsletter emails may contain small tracking images and tracked links that tell us whether an email was opened and which links were clicked. You can limit open tracking by blocking images in your email program, or stop all newsletter tracking by unsubscribing.
+
   14. Children’s Privacy:
 
   Our website and services are not directed to individuals under the age of 18. We do not knowingly collect personal information from individuals under 18. If we learn that we have collected personal information from a minor in a manner contrary to applicable law, we will take reasonable steps to delete it.
@@ -159,19 +176,21 @@ const PRIVACY_POLICY_TEXT = `
 
   Effective Date: 11/03/2026
 
-  Last Updated: 11/03/2026
+  Last Updated: 12/23/2026
   `;
 
 const NEWSLETTER_POLICY_TITLE = "Our Newsletter";
 
 const NEWSLETTER_POLICY_TEXT = `
-  Subscribe to the Zidgy Road Labs newsletter to receive occasional updates about what we are building, new services, company news, website updates, and other relevant announcements related to our work.
+  Subscribe to the Zidgy Road Labs newsletter to receive tips on automation, internal tools, and modern web apps, along with occasional updates about what we are building, new services, company news, and other relevant announcements related to our work.
 
   Our goal is to keep these emails useful, concise, and relatively infrequent. At this time, we expect to send newsletter updates about once per month, although the exact timing may vary depending on what we have to share.
 
-  By subscribing, you agree to receive these email communications from Zidgy Road Labs. 
-  
-  You can unsubscribe at any time by using the unsubscribe link included in any newsletter email.
+  By subscribing, you agree to receive these email communications from Zidgy Road Labs. After you sign up, we will send you an email asking you to confirm your subscription. You will not be added to our list until you click the confirmation link.
+
+  We use a service called Brevo to manage our list and send our newsletters. Your email address is stored with Brevo, and we can see whether our emails are opened and which links are clicked. See our Privacy Policy for details.
+
+  You can unsubscribe at any time by using the unsubscribe link included in every newsletter email, or by contacting us at privacy@zidgyroadlabs.com.
   `;
 
 export {

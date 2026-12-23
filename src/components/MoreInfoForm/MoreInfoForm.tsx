@@ -1,39 +1,35 @@
 "use client";
 
+import { type ChangeEvent, type SyntheticEvent, useState } from "react";
 import { type CheckboxItem, type OpenModalOptions } from "@/typing/interfaces";
 import { type ModalType } from "@/typing/types";
-import { type ChangeEvent, type SyntheticEvent, useState, useRef } from "react";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
 import { isValidEmail, staggerToastsByN, validatePhoneNumber } from "@/utils/utils";
-// import { toast } from "react-toastify";
 import { 
   PRIVACY_POLICY_TITLE, 
   PRIVACY_POLICY_TEXT, 
   NEWSLETTER_POLICY_TITLE, 
   NEWSLETTER_POLICY_TEXT 
 } from "@/textCopy/textCopyLegal";
-import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import { sendMoreInfoEmail } from "@/actions/moreInfoActions";
 import { toast } from "react-toastify";
+import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./MoreInfoForm.scss";
 
 // *** need validation state checking when user selects from auto fill
-// *** if user also subscribes here but email is already in database should I just ignore it here but notify that email is already in database in subscribe?
-// need to revise handling of componentIsLoading
 // need clearForm function
-// need state for formRequested: serve toast to tell user to check their email
 
 // add free text for the form: placeholder (Tell us about your project)
 
 const MoreInfoForm= () => {
-  const { 
-    // appIsLoading, 
-    setAppIsLoading } = useAppContext();
+  const { appIsLoading, setAppIsLoading } = useAppContext();
   const { handleOpenModal } = useModalContext();
 
   const [ name, setName ] = useState<string>("");
   const [ email, setEmail ] = useState<string>("");
   const [ phone, setPhone ] = useState<string>("");
+  const [ message, setMessage ] = useState<string>("");
+
   const [ agreeToNewsletter, setAgreeToNewsletter ] = useState<boolean>(false);
   const [ agreeToTerms, setAgreeToTerms ] = useState<boolean>(false);
 
@@ -42,10 +38,8 @@ const MoreInfoForm= () => {
   const [ nameIsValid, setNameIsValid ] = useState<boolean>(true);
   const [ emailIsValid, setEmailIsValid ] = useState<boolean>(true);
   const [ phoneIsValid, setPhoneIsValid ] = useState<boolean>(true);
+  const [ messageIsValid, setMessageIsValid ] = useState<boolean>(true);
 
-  const [ componentIsLoading, setComponentIsLoading ] = useState<boolean>(false);
-
-  const phoneRef = useRef<HTMLInputElement | null>(null);
 
   const checkboxItems: CheckboxItem[] = [
     {
@@ -100,6 +94,16 @@ const MoreInfoForm= () => {
     return phoneNumberIsValid;
   };
 
+  const handleMessageChange = (e?: ChangeEvent<HTMLTextAreaElement>): boolean => {
+    const messageValue = e ? e?.target.value : message;
+    const messageIsValid = messageValue.trim().length > 15;
+
+    setMessage(messageValue);
+    setMessageIsValid(messageIsValid);
+
+    return messageIsValid;
+  };
+
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setInitialFormCheck(true);
@@ -120,6 +124,12 @@ const MoreInfoForm= () => {
       staggerToastsByN("Phone is invalid", "error", errors);
       errors++;
     };
+
+        
+    if(!handleMessageChange()) {
+      staggerToastsByN("Message is invalid", "error", errors);
+      errors++;
+    };
     
     if(!agreeToTerms) {
       staggerToastsByN("Please agree to the Privacy Policy", "error", errors);
@@ -133,11 +143,12 @@ const MoreInfoForm= () => {
     try {
       setAppIsLoading(true);
 
-      const response = await sendMoreInfoEmail({ name, email, phone,});
+      // const response = await sendMoreInfoEmail({ name, email, phone, message});
+      const response = await sendMoreInfoEmail({ name, email, phone });
 
       if (response.success) {
         toast.success(response.message || "Inquiry sent successfully. Check your inbox for confirmation.")
-        setAppIsLoading(false);
+        // setAppIsLoading(false);
         // clear form 
         // scroll to top
         // success toast
@@ -192,7 +203,6 @@ const MoreInfoForm= () => {
           </div>
 
           <div className="moreInfoForm__field moreInfoForm__field--email">
-
             <label htmlFor="moreInfoFormEmail" className="moreInfoForm__label">
               Email
             </label>
@@ -211,7 +221,6 @@ const MoreInfoForm= () => {
           </div>
 
           <div className="moreInfoForm__field moreInfoForm__field--phone">
-
             <label htmlFor="moreInfoFormPhone" className="moreInfoForm__label">
               Phone
             </label>
@@ -226,8 +235,23 @@ const MoreInfoForm= () => {
               autoComplete="tel"
               placeholder="Enter Phone (Optional)"
               value={phone}
-              ref={phoneRef}
               onChange={handlePhoneChange}
+            />
+          
+          </div>
+          <div className="moreInfoForm__field moreInfoForm__field--message">
+            <label htmlFor="moreInfoFormMessage" className="moreInfoForm__label">
+              Message
+            </label>
+
+            <textarea
+              id="moreInfoFormMessage"
+              className={
+                `moreInfoForm__input moreInfoForm__input--message
+                  ${initialFormCheck && !messageIsValid ? "invalid" : ""}`.trim()} 
+              placeholder="Enter Message"
+              value={message}
+              onChange={handleMessageChange}
             />
           
           </div>
@@ -273,7 +297,7 @@ const MoreInfoForm= () => {
             
           <button 
             className={`moreInfoForm__submitButton ${
-              !agreeToTerms || componentIsLoading ? "disabled" : ""}`.trim()}
+              !agreeToTerms || appIsLoading ? "disabled" : ""}`.trim()}
             type="submit"
           >
             SUBMIT

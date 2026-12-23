@@ -1,7 +1,7 @@
 "use client";
 
 import { type ChangeEvent, type SyntheticEvent, useState } from "react";
-import { type OpenModalOptions, type NumberedPageSection } from "@/typing/interfaces";
+import { type NumberedPageSection, type OpenModalOptions } from "@/typing/interfaces";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
 import { addSubscriber } from "@/actions/subscribeActions";
 import { isValidEmail, scrollToTop, staggerToastsByN } from "@/utils/utils";
@@ -10,7 +10,6 @@ import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./Subscribe.scss";
 
-// update private policy for Brevo
 const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
 
 const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
