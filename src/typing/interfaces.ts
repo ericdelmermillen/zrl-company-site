@@ -178,9 +178,7 @@ interface SendMoreInfoEmailPayload {
 
 interface ActionResponse {
   success: boolean;
-  message?: string;
-  hasSubscribed: boolean;
-  error?: string;
+  message: string;
 }
 
 interface WallPaperProps {

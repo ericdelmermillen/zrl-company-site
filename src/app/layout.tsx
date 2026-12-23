@@ -13,7 +13,7 @@ import RouteWatcher from "@/components/RouteWatcher/RouteWatcher";
 import "./globals.scss";
 
 // *** need page for newsletter subscribe confirmation and unsubscribe (?)
-
+// *** separate pages for Privacy and T & S
 const RootLayout = ({ children }: Readonly<ChildrenProps>) => {
   return (
     <html 

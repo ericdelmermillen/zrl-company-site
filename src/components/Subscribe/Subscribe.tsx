@@ -2,26 +2,25 @@
 
 import { type ChangeEvent, type SyntheticEvent, useState } from "react";
 import { type OpenModalOptions, type NumberedPageSection } from "@/typing/interfaces";
-import { 
-  // useAppContext, 
-  useModalContext } from "@/hooks/hooks";
-import { isValidEmail, staggerToastsByN } from "@/utils/utils";
+import { useAppContext, useModalContext } from "@/hooks/hooks";
+import { addSubscriber } from "@/actions/subscribeActions";
+import { isValidEmail, scrollToTop, staggerToastsByN } from "@/utils/utils";
 import { PRIVACY_POLICY_TEXT, PRIVACY_POLICY_TITLE } from "@/textCopy/textCopyLegal";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./Subscribe.scss";
 
+// update private policy for Brevo
+const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
+
 const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
-  // const { 
-  //   setAppIsLoading
-  // } = useAppContext();
+  const { appIsLoading, setAppIsLoading } = useAppContext();
   const { handleOpenModal } = useModalContext();
 
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);
   const [ email, setEmail ] = useState<string>("");
   const [ emailIsValid, setEmailIsValid ] = useState<boolean>(true);
   const [ agreeToPrivacy, setAgreeToPrivacy ] = useState<boolean>(false);
-  const [ componentIsLoading, setComponentIsLoading ] = useState<boolean>(false);
 
   const handleEmailChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
     const emailValue: string = e ? e.target.value : email;
@@ -33,10 +32,10 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
     return emailIsValid;
   };
 
-  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (componentIsLoading) {
+    if (appIsLoading) {
       return;
     }
 
@@ -58,19 +57,29 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
       return;
     }
 
-    // handleSetShowIsLoadingTrue(setComponentIsLoading, "subscribeIsLoading");
+    setAppIsLoading(true);
 
-    setTimeout(() => {
-      setComponentIsLoading(false);
-      // handleSetShowIsLoadingFalse(setComponentIsLoading, "subscribeIsLoading");
-      toast.success("Successfully subscribed to our Newsletter.");
+    try {
+      const { success, message } = await addSubscriber(email);
+
+      if (!success) {
+        toast.error(message);
+        return;
+      }
+
+      toast.success(message);
       setEmail("");
       setEmailIsValid(true);
       setInitialFormCheck(false);
-      setAgreeToPrivacy(true);
-    }, 1500);
-
-    // add subscribe action
+      setAgreeToPrivacy(false);
+      setTimeout(() => {
+        scrollToTop();
+      }, APP_ISLOADING_DELAY * 2);
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setAppIsLoading(false);
+    }
   };
   
   const handleOpenPrivacyModal = () => {
@@ -121,7 +130,7 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
             <div className="subscribe__button-container">
 
               <button 
-                className={`subscribe__submit ${!agreeToPrivacy || componentIsLoading ? "disabled" : ""}`.trim()}
+                className={`subscribe__submit ${!agreeToPrivacy || appIsLoading ? "disabled" : ""}`.trim()}
                 type="submit"
               >
                 SUBSCRIBE

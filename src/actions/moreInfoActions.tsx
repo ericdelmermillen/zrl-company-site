@@ -1,6 +1,5 @@
 import { ActionResponse, SendMoreInfoEmailPayload } from "@/typing/interfaces";
 
-
 // getMoreInfoEmail: reeturning promise
 const getMoreInfoEmail = async () => {
   console.log("Here's the moreInfoEmail")
@@ -25,7 +24,7 @@ const sendMoreInfoEmail = async ({
   return {
     success: true,
     message: "Email sent successfully",
-    hasSubscribed: true
+    // hasSubscribed: true
   }
 };
 

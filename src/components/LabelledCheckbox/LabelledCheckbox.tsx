@@ -18,6 +18,7 @@ const LabelledCheckbox = ({
     setIsChecked(e.target.checked);
   };
 
+  const handleStubClick = () => setIsChecked(!isChecked);
   const handleSpanLinkClick = () => onSpanLinkClick(modalType);
 
   return (
@@ -34,7 +35,10 @@ const LabelledCheckbox = ({
         onChange={handleIsClickedChange}
       />
 
-      <span className="labelledCheckbox__text">
+      <span 
+        className="labelledCheckbox__text"
+        onClick={handleStubClick}
+      >
         {`${spanStub}`}
         <span
           className="labelledCheckbox__text-link"

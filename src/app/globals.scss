@@ -285,6 +285,9 @@ select {
 
 input::placeholder {
 	color: var(--text-color) !important;
+
+	font-family: var(--body-font);
+	font-size: inherit;
 	opacity: 0.6 !important; /* Firefox applies opacity: 0.54 by default unless overridden */
 	letter-spacing: var(--letter-spacing-xl) !important;
 	font-weight: 600 !important;

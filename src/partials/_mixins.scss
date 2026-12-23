@@ -246,16 +246,20 @@
 	color: var(--text-color);
 	cursor: default;
 	font-family: var(--body-font);
-	font-size: var(--font-size-xs);
+	font-size: var(--font-size-sm);
 	height: var(--input-height);
 	letter-spacing: var(--letter-spacing-md);
 	line-height: var(--line-height-base);
 	outline: none;
 	padding-block: 0.5rem;
-	padding-inline: 0.5rem;
+	padding-inline: 0.75rem;
 	position: relative;
 	resize: none;
 	width: 100%;
+
+	@media (min-width: vars.$tablet) {
+		font-size: var(--font-size-base);
+	}
 
 	&.invalid {
 		border: 1px solid var(--error-color);
@@ -263,8 +267,12 @@
 
 	&::placeholder {
 		color: var(--text-color);
-		font-size: var(--font-size-xs);
+		font-size: var(--font-size-sm);
 		opacity: 0.5;
+
+		@media (min-width: vars.$tablet) {
+			font-size: var(--font-size-base);
+		}
 	}
 
 	&:-webkit-autofill {
