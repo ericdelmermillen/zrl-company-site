@@ -42,7 +42,7 @@ const isValidPassword = (password: string) => {
   return password.trim().length >= 8;
 };
 
- const validatePhoneNumber = (phoneValue: string): boolean => {
+const validatePhoneNumber = (phoneValue: string): boolean => {
   let phoneNumberIsValid = false;
 
   try {
@@ -72,6 +72,16 @@ const normalizeCasing = (string: string | undefined): string => {
     ? string[0].toUpperCase() + string.slice(1).toLowerCase()
     : "";
 };
+
+const splitOnNewLine = (string: string): string[] => {
+  return typeof string === "string"
+    ? string
+        .split(/\r?\n|\\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+    : [];
+};
+
 
 const getNumberOfColumnsByWindowWidth = (): number => {
   if (typeof window === "undefined") {
@@ -109,5 +119,6 @@ export {
   validatePhoneNumber,
   isValidPassword,
   staggerToastsByN,
+  splitOnNewLine,
   getNumberOfColumnsByWindowWidth
 };
