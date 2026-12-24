@@ -1,4 +1,4 @@
-import { useAppContext } from "../../hooks/hooks";
+import { useAppContext } from "@/hooks/hooks";
 import { BiLogOutCircle } from "react-icons/bi";
 import "./LogoutButton.scss";
 
