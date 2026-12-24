@@ -1,4 +1,4 @@
-type CheckboxItemKey = "agreeToNewsletter" | "agreeToTerms";
+type CheckboxItemKey = "agreeToNewsletter" | "agreeToTerms" | "agreetoPrivacy";
 type ColorMode = "light" | "dark";
 type ModalType = "privacy" | "newsletter" | "sendTest";
 type ToastType = "default" | "success" | "error" | "warning" | "info";

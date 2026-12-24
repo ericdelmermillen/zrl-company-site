@@ -2,8 +2,6 @@ import { type MouseEvent } from "react";
 import { type ToastType } from "@/typing/types";
 import { toast } from "react-toastify";
 import { isValidPhoneNumber } from "libphonenumber-js";
-// import { ToastType } from "@/typing/types";
-// import { toast } from "react-toastify";
 
 const MIN_LOADING_INTERVAL = parseInt(process.env.NEXT_PUBLIC_MIN_LOADING_INTERVAL ?? "250", 10);
 const DEFAULT_NUMBER_OF_COLUMNS = 12;
@@ -32,14 +30,6 @@ const isModifiedClick = (
   );
 };
 
-// const isValidFirstName = (name: string) => {
-//   return name.trim().length >= 2;
-// }
-
-// const isValidLastName = (name: string) => {
-//   return name.trim().length >= 2;
-// }
-
 const isValidEmail = (email: string) => {
   const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@(([[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   return emailRegex.test(email);
@@ -52,19 +42,7 @@ const isValidPassword = (password: string) => {
   return password.trim().length >= 8;
 };
 
-// const isValidSubject = (subject: string) => {
-//   return subject.trim().length >= 10;
-// };
-
-// const isValidMessage = (message: string) => {
-//   return message.trim().length >= 25;
-// };
-
  const validatePhoneNumber = (phoneValue: string): boolean => {
-  if (!phoneValue.length) {
-    return true;
-  }
-
   let phoneNumberIsValid = false;
 
   try {
@@ -88,15 +66,6 @@ const staggerToastsByN = (message: string, toastType: ToastType, staggerOffset: 
     }
   }, MIN_LOADING_INTERVAL * staggerOffset);
 };
-
-// const splitOnNewLine = (string: string) => {
-//   return typeof string === "string"
-//       ? string
-//           .split(/\r?\n|\\n/)
-//           .map(line => line.trim())
-//           .filter(Boolean)
-//       : [];
-// };
 
 const normalizeCasing = (string: string | undefined): string => {
   return typeof string === "string" && string.length > 0 
@@ -136,13 +105,9 @@ export {
   removeClassFromDiv,
   isModifiedClick,
   normalizeCasing,
-//   isValidFirstName,
-//   isValidLastName,
   isValidEmail,
   validatePhoneNumber,
   isValidPassword,
-//   isValidSubject,
-//   isValidMessage,
   staggerToastsByN,
   getNumberOfColumnsByWindowWidth
 };

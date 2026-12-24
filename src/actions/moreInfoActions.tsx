@@ -14,17 +14,20 @@ const editMoreInfoEmail = async () => {
 const sendMoreInfoEmail = async ({
   name,
   email,
-  phone = null
+  phone = null, 
+  inquiry,
+  subscribe = false
 }: SendMoreInfoEmailPayload): Promise<ActionResponse> => {
   console.log(name)
   console.log(email)
   console.log(phone)
+  console.log(inquiry)
+  console.log(`subscribe: ${subscribe}`)
 
   // Logic here
   return {
     success: true,
     message: "Email sent successfully",
-    // hasSubscribed: true
   }
 };
 

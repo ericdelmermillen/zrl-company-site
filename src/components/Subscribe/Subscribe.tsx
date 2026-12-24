@@ -18,18 +18,11 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
 
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);
   const [ email, setEmail ] = useState<string>("");
-  const [ emailIsValid, setEmailIsValid ] = useState<boolean>(true);
   const [ agreeToPrivacy, setAgreeToPrivacy ] = useState<boolean>(false);
 
-  const handleEmailChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
-    const emailValue: string = e ? e.target.value : email;
-    const emailIsValid = isValidEmail(emailValue);
+  const emailIsValid = isValidEmail(email);
 
-    setEmail(emailValue);
-    setEmailIsValid(emailIsValid);
-
-    return emailIsValid;
-  };
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value);
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,7 +35,7 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
 
     let errors = 0;
 
-    if (!handleEmailChange()) {
+    if (!emailIsValid) {
       staggerToastsByN("Email is invalid", "error", errors);
       errors++;
     }
@@ -68,9 +61,9 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
 
       toast.success(message);
       setEmail("");
-      setEmailIsValid(true);
       setInitialFormCheck(false);
       setAgreeToPrivacy(false);
+      
       setTimeout(() => {
         scrollToTop();
       }, APP_ISLOADING_DELAY * 2);
@@ -106,7 +99,12 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
           Tips on automation, internal tools and modern web apps, plus the occasional project update. No spam, unsubscribe anytime.
         </p>
 
-        <form className="subscribe__form" onSubmit={handleSubmit}>
+        <form 
+          name="subscribeForm"
+          className="subscribe__form" 
+          onSubmit={handleSubmit}
+          noValidate
+          >
           <div className="subscribe__form-field">
 
             <label htmlFor="subscribe" className="subscribe__label">
@@ -131,6 +129,7 @@ const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
               <button 
                 className={`subscribe__submit ${!agreeToPrivacy || appIsLoading ? "disabled" : ""}`.trim()}
                 type="submit"
+                disabled={appIsLoading}
               >
                 SUBSCRIBE
               </button>

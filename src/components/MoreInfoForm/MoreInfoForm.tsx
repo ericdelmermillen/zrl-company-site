@@ -4,7 +4,8 @@ import { type ChangeEvent, type SyntheticEvent, useState } from "react";
 import { type CheckboxItem, type OpenModalOptions } from "@/typing/interfaces";
 import { type ModalType } from "@/typing/types";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
-import { isValidEmail, staggerToastsByN, validatePhoneNumber } from "@/utils/utils";
+import { isValidEmail, scrollToTop, staggerToastsByN, validatePhoneNumber } from "@/utils/utils";
+import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/textCopy/textCopyHome";
 import { 
   PRIVACY_POLICY_TITLE, 
   PRIVACY_POLICY_TEXT, 
@@ -16,10 +17,7 @@ import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./MoreInfoForm.scss";
 
-// *** need validation state checking when user selects from auto fill
-// need clearForm function
-
-// add free text for the form: placeholder (Tell us about your project)
+const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
 
 const MoreInfoForm= () => {
   const { appIsLoading, setAppIsLoading } = useAppContext();
@@ -28,18 +26,17 @@ const MoreInfoForm= () => {
   const [ name, setName ] = useState<string>("");
   const [ email, setEmail ] = useState<string>("");
   const [ phone, setPhone ] = useState<string>("");
-  const [ message, setMessage ] = useState<string>("");
+  const [ inquiry, setInquiry ] = useState<string>("");
 
   const [ agreeToNewsletter, setAgreeToNewsletter ] = useState<boolean>(false);
-  const [ agreeToTerms, setAgreeToTerms ] = useState<boolean>(false);
+  const [ agreeToPrivacy, setAgreeToPrivacy ] = useState<boolean>(false);
 
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);
 
-  const [ nameIsValid, setNameIsValid ] = useState<boolean>(true);
-  const [ emailIsValid, setEmailIsValid ] = useState<boolean>(true);
-  const [ phoneIsValid, setPhoneIsValid ] = useState<boolean>(true);
-  const [ messageIsValid, setMessageIsValid ] = useState<boolean>(true);
-
+  const nameIsValid = name.trim().length >= 2;
+  const emailIsValid = isValidEmail(email);
+  const phoneIsValid = !phone || validatePhoneNumber(phone);
+  const inquiryIsValid = inquiry.trim().length >= 15;
 
   const checkboxItems: CheckboxItem[] = [
     {
@@ -49,9 +46,9 @@ const MoreInfoForm= () => {
       modalType: "privacy",
       spanStub: "Agree to our ",
       spanLinkText: "Privacy Policy",
-      isChecked: agreeToTerms,
-      setIsChecked: setAgreeToTerms,
-      isValid: initialFormCheck ? agreeToTerms : true
+      isChecked: agreeToPrivacy,
+      setIsChecked: setAgreeToPrivacy,
+      isValid: initialFormCheck ? agreeToPrivacy : true
     },
     {
       key: "agreeToNewsletter",
@@ -66,43 +63,10 @@ const MoreInfoForm= () => {
     },
   ];
 
-  const handleNameChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
-    const nameValue: string = e ? e.target.value : name;
-    const isValidLength = nameValue.trim().length >= 2;
-    setName(nameValue);
-    setNameIsValid(isValidLength);
-    return isValidLength;
-  };
-
-  const handleEmailChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
-    const emailValue: string = e ? e?.target.value : email;
-    const emailIsValid = isValidEmail(emailValue);
-
-    setEmail(emailValue);
-    setEmailIsValid(emailIsValid);
-
-    return emailIsValid;
-  };
-
-  const handlePhoneChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
-    const phoneValue: string = e ? e?.target.value : phone;
-    const phoneNumberIsValid = validatePhoneNumber(phoneValue);
-
-    setPhone(phoneValue);
-    setPhoneIsValid(phoneNumberIsValid);
-
-    return phoneNumberIsValid;
-  };
-
-  const handleMessageChange = (e?: ChangeEvent<HTMLTextAreaElement>): boolean => {
-    const messageValue = e ? e?.target.value : message;
-    const messageIsValid = messageValue.trim().length > 15;
-
-    setMessage(messageValue);
-    setMessageIsValid(messageIsValid);
-
-    return messageIsValid;
-  };
+  const handleNameChange = (e: ChangeEvent<HTMLInputElement>)=> setName(e.target.value);
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value);
+  const handlePhoneChange = (e: ChangeEvent<HTMLInputElement>)  => setPhone(e.target.value);
+  const handleInquiryChange = (e: ChangeEvent<HTMLTextAreaElement>) => setInquiry(e.target.value);
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -110,28 +74,27 @@ const MoreInfoForm= () => {
     
     let errors = 0;
 
-    if(!handleEmailChange()) {
+    if(!emailIsValid) {
       staggerToastsByN("Email is invalid", "error", errors);
       errors++;
     };
     
-    if(!handleNameChange()) {
+    if(!nameIsValid) {
       staggerToastsByN("Name is invalid", "error", errors);
       errors++;
     };
     
-    if(phone.length && !handlePhoneChange()) {
+    if(!phoneIsValid) {
       staggerToastsByN("Phone is invalid", "error", errors);
       errors++;
     };
 
-        
-    if(!handleMessageChange()) {
+    if(!inquiryIsValid) {
       staggerToastsByN("Message is invalid", "error", errors);
       errors++;
     };
     
-    if(!agreeToTerms) {
+    if(!agreeToPrivacy) {
       staggerToastsByN("Please agree to the Privacy Policy", "error", errors);
       errors++;
     };
@@ -140,24 +103,36 @@ const MoreInfoForm= () => {
       return;
     };
 
+    setAppIsLoading(true);
+    
     try {
-      setAppIsLoading(true);
+      const { success, message } = await sendMoreInfoEmail({ name, email, phone, inquiry, subscribe: agreeToNewsletter });
 
-      // const response = await sendMoreInfoEmail({ name, email, phone, message});
-      const response = await sendMoreInfoEmail({ name, email, phone });
-
-      if (response.success) {
-        toast.success(response.message || "Inquiry sent successfully. Check your inbox for confirmation.")
-        // setAppIsLoading(false);
-        // clear form 
-        // scroll to top
-        // success toast
+     if (!success) {
+        toast.error(message);
+        return;
       }
 
-      console.log(response)
+      staggerToastsByN(message, "success", 0)
 
+      if (agreeToNewsletter) {
+        staggerToastsByN(NEWSLETTER_SIGNUP_SUCCESS_MESSAGE, "success", 1);
+      }
+
+      setName("");
+      setEmail("");
+      setPhone("");
+      setInquiry("");
+      setInitialFormCheck(false);
+      setAgreeToPrivacy(false);
+      setAgreeToNewsletter(false);
+      setTimeout(() => {
+        scrollToTop();
+      }, APP_ISLOADING_DELAY * 2);
     } catch (error) {
-
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setAppIsLoading(false);
     }
   };
 
@@ -175,11 +150,11 @@ const MoreInfoForm= () => {
 
   return (
     <article className="moreInfoForm__section">
-        
       <form 
-        className="moreInfoForm__form" 
         name="moreInfoForm"
+        className="moreInfoForm__form" 
         onSubmit={handleSubmit}
+        noValidate
       >
         <div className="moreInfoForm__fields">
           <div className="moreInfoForm__field moreInfoForm__field--name">
@@ -230,8 +205,7 @@ const MoreInfoForm= () => {
               type="tel" 
               className={
                 `moreInfoForm__input moreInfoForm__input--phone
-                  ${initialFormCheck && !phoneIsValid && phone ? "invalid" : ""}`.trim()} 
-              inputMode="numeric"
+                  ${initialFormCheck && !phoneIsValid ? "invalid" : ""}`.trim()} 
               autoComplete="tel"
               placeholder="Enter Phone (Optional)"
               value={phone}
@@ -239,19 +213,19 @@ const MoreInfoForm= () => {
             />
           
           </div>
-          <div className="moreInfoForm__field moreInfoForm__field--message">
-            <label htmlFor="moreInfoFormMessage" className="moreInfoForm__label">
+          <div className="moreInfoForm__field moreInfoForm__field--inquiry">
+            <label htmlFor="moreInfoFormInquiry" className="moreInfoForm__label">
               Message
             </label>
 
             <textarea
-              id="moreInfoFormMessage"
+              id="moreInfoFormInquiry"
               className={
-                `moreInfoForm__input moreInfoForm__input--message
-                  ${initialFormCheck && !messageIsValid ? "invalid" : ""}`.trim()} 
+                `moreInfoForm__input moreInfoForm__input--inquiry
+                  ${initialFormCheck && !inquiryIsValid ? "invalid" : ""}`.trim()} 
               placeholder="Enter Message"
-              value={message}
-              onChange={handleMessageChange}
+              value={inquiry}
+              onChange={handleInquiryChange}
             />
           
           </div>
@@ -291,14 +265,16 @@ const MoreInfoForm= () => {
         </div>
     
         <div className="moreInfoForm__submit">
-          <label htmlFor="moreInfoFormTerms" className="moreInfoForm__label">
+          <label htmlFor="moreInfoFormSubmit" className="moreInfoForm__label">
             Submit
           </label>
             
           <button 
+            id="moreInfoFormSubmit"
             className={`moreInfoForm__submitButton ${
-              !agreeToTerms || appIsLoading ? "disabled" : ""}`.trim()}
+              !agreeToPrivacy || appIsLoading ? "disabled" : ""}`.trim()}
             type="submit"
+            disabled={appIsLoading}
           >
             SUBMIT
           </button>

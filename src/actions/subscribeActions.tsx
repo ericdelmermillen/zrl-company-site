@@ -1,6 +1,7 @@
 "use server";
 
 import { type ActionResponse } from "@/typing/interfaces";
+import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/textCopy/textCopyHome";
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY!;
 const NEWSLETTER_CONFIRM_URL = process.env.NEWSLETTER_CONFIRM_URL!;
@@ -28,7 +29,7 @@ const addSubscriber = async (email: string): Promise<ActionResponse> => {
       throw new Error(await response.text());
     }
 
-    return { success: true, message: "Newsletter subscription confirmation sent!" };
+    return { success: true, message: NEWSLETTER_SIGNUP_SUCCESS_MESSAGE };
 
   } catch (error) {
     console.error("Brevo signup failed:", error);

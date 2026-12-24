@@ -174,6 +174,8 @@ interface SendMoreInfoEmailPayload {
   name: string;
   email: string;
   phone?: string | null;
+  inquiry: string;
+  subscribe?: boolean;
 }
 
 interface ActionResponse {

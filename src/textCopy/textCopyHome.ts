@@ -219,10 +219,13 @@ const values: Bullet[] = [
   }
 ];
 
+const NEWSLETTER_SIGNUP_SUCCESS_MESSAGE = "Newsletter subscription confirmation sent!"
+
 export { 
   details,
   expertise,
   moreInfoPoints,
   solutions,
-  values
+  values,
+  NEWSLETTER_SIGNUP_SUCCESS_MESSAGE,
  };
