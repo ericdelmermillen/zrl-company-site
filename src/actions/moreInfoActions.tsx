@@ -2,6 +2,7 @@
 
 import { Resend } from "resend";
 import { type ActionResponse, type SendMoreInfoEmailPayload } from "@/typing/interfaces";
+import { addSubscriber } from "@/actions/subscribeActions";
 import { FONT_SIZE_BODY, SPACING_SMALL, TEXT_COLOR } from "@/constants/stylingConstants";
 import { MORE_INFO_EMAIL_MESSAGE, MORE_INFO_EMAIL_SUBJECT } from "@/textCopy/textCopyEmails";
 import { buildMoreInfoEmailTemplate } from "@/templates/moreInfoEmailTemplate";
@@ -91,6 +92,14 @@ const sendMoreInfoEmail = async ({
 
     if(confirmation.error) {
       console.error("Confirmation email error:", confirmation.error);
+    }
+
+    if(subscribe) {
+      const subscriber = await addSubscriber(email);
+
+      if(!subscriber.success) {
+        console.error("Newsletter signup failed:", subscriber.message);
+      }
     }
 
     return { success: true, message: "Thanks! Your message has been sent." };
