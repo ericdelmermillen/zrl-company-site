@@ -1,7 +1,7 @@
 "use client";
 
 import { type SyntheticEvent, type ChangeEvent, useState } from "react";
-import { loginUser } from "@/actions/authActions";
+// import { loginUser } from "@/actions/authActions";
 import { isValidEmail, isValidPassword, staggerToastsByN } from "@/utils/utils";
 import ShowHidePassword from "@/components/ShowHidePassword/ShowHidePassword";
 import "./LoginForm.scss";
@@ -66,7 +66,7 @@ const LoginForm  = () => {
 
     // try/catch here
     // on success serve toast, set isLogged in and redirect to /
-    loginUser({email, password});
+    // loginUser({email, password});
     toast.success("Logged in. Redirecting...");
 
   };
