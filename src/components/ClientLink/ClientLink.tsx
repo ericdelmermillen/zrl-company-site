@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { type MouseEvent, useRef, useEffect } from "react";
 import { type ClientLinkProps } from "@/typing/interfaces";
 import { useAppContext } from "@/hooks/hooks";
-import { isModifiedClick, scrollToTop } from "@/utils/utils";
+import { isModifiedClick, scrollToTop } from "@/utils/clientUtils";
 
 const NAV_CLICK_DELAY = parseInt(process.env.NEXT_PUBLIC_NAV_CLICK_DELAY || "250", 10);
 

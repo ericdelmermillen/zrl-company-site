@@ -11,7 +11,7 @@ import {
   LOGIN_ICON_OPTIONS,
   NOT_FOUND_ICON_OPTIONS,
 } from "@/constants/icons";
-import { getNumberOfColumnsByWindowWidth } from "@/utils/utils";
+import { getNumberOfColumnsByWindowWidth } from "@/utils/clientUtils";
 import WallPaperRow from "@/components/WallPaperRow/WallPaperRow";
 import "./WallPaper.scss";
 

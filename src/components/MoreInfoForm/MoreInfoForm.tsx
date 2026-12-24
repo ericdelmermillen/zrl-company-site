@@ -4,7 +4,8 @@ import { type ChangeEvent, type SyntheticEvent, useState } from "react";
 import { type CheckboxItem, type OpenModalOptions } from "@/typing/interfaces";
 import { type ModalType } from "@/typing/types";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
-import { isValidEmail, scrollToTop, staggerToastsByN, validatePhoneNumber } from "@/utils/utils";
+import { isValidEmail, validatePhoneNumber } from "@/utils/utils";
+import { scrollToTop, staggerToastsByN, } from "@/utils/clientUtils"
 import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/textCopy/textCopyHome";
 import { 
   PRIVACY_POLICY_TITLE, 

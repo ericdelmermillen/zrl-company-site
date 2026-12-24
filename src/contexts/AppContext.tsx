@@ -15,7 +15,7 @@ import {
   type ChildrenProps,
   type AppContextValue, 
 } from "@/typing/interfaces";
-import { addClassToDiv, scrollToTop } from "@/utils/utils";
+import { addClassToDiv, scrollToTop } from "@/utils/clientUtils";
 import { toast } from "react-toastify";
 
 const MIN_LOADING_INTERVAL = parseInt(process.env.NEXT_PUBLIC_MIN_LOADING_INTERVAL || "250", 10);

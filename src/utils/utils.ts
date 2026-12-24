@@ -1,70 +1,21 @@
-import { type MouseEvent } from "react";
-import { type ToastType } from "@/typing/types";
-import { toast } from "react-toastify";
 import { isValidPhoneNumber } from "libphonenumber-js";
 
-const MIN_LOADING_INTERVAL = parseInt(process.env.NEXT_PUBLIC_MIN_LOADING_INTERVAL ?? "250", 10);
-const DEFAULT_NUMBER_OF_COLUMNS = 12;
-
-const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });  
-  removeClassFromDiv("nav", "hide");
-};
-
-const addClassToDiv = (divID: string, className: string) => {
-  document.getElementById(divID)?.classList.add(className);
-};
-
-const removeClassFromDiv = (divID: string, className: string) => {
-  document.getElementById(divID)?.classList.remove(className);
-};
-
-const isModifiedClick = (
-  e: MouseEvent<HTMLElement>
-) => {
-  return !!(
-    e?.metaKey ||
-    e?.ctrlKey ||
-    e?.shiftKey ||
-    e?.altKey
-  );
-};
-
 const isValidEmail = (email: string) => {
-  const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@(([[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+  const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   return emailRegex.test(email);
 };
 
-const isValidPassword = (password: string) => {
-  if(typeof password !== "string"){ 
-    return false;
-  }
-  return password.trim().length >= 8;
-};
-
 const validatePhoneNumber = (phoneValue: string): boolean => {
-  let phoneNumberIsValid = false;
-
-  try {
-    phoneNumberIsValid = isValidPhoneNumber(
-      phoneValue.startsWith("+") ? phoneValue : phoneValue,
-      "US"
-    );
-  } catch {
-    phoneNumberIsValid = false;
-  };
-
-  return phoneNumberIsValid;
+  return isValidPhoneNumber(phoneValue,"US");
 };
 
-const staggerToastsByN = (message: string, toastType: ToastType, staggerOffset: number) => {
-  setTimeout(() => {
-    if (toastType === "default") {
-      toast(message);
-    } else {
-      toast[toastType](message);
-    }
-  }, MIN_LOADING_INTERVAL * staggerOffset);
+const splitOnNewLine = (string: string) => {
+  return typeof string === "string"
+      ? string
+          .split(/\r?\n|\\n/)
+          .map(line => line.trim())
+          .filter(Boolean)
+      : [];
 };
 
 const normalizeCasing = (string: string | undefined): string => {
@@ -73,52 +24,9 @@ const normalizeCasing = (string: string | undefined): string => {
     : "";
 };
 
-const splitOnNewLine = (string: string): string[] => {
-  return typeof string === "string"
-    ? string
-        .split(/\r?\n|\\n/)
-        .map(line => line.trim())
-        .filter(Boolean)
-    : [];
-};
-
-
-const getNumberOfColumnsByWindowWidth = (): number => {
-  if (typeof window === "undefined") {
-    return DEFAULT_NUMBER_OF_COLUMNS;
-  }
-
-  const windowWidth = window.innerWidth;
-    return windowWidth < 320
-      ? 4
-      : windowWidth <= 400
-      ? 5
-      : windowWidth <= 500
-      ? 6
-      : windowWidth <= 600
-      ? 7
-      : windowWidth <= 700
-      ? 8
-      : windowWidth <= 800
-      ? 9
-      : windowWidth <= 900
-      ? 10
-      : windowWidth <= 1000
-      ? 11
-      : 12;
-
-};
-
 export {
-  scrollToTop,
-  addClassToDiv,
-  removeClassFromDiv,
-  isModifiedClick,
+  splitOnNewLine,
   normalizeCasing,
   isValidEmail,
-  validatePhoneNumber,
-  isValidPassword,
-  staggerToastsByN,
-  splitOnNewLine,
-  getNumberOfColumnsByWindowWidth
+  validatePhoneNumber
 };
