@@ -13,14 +13,14 @@ import {
   NEWSLETTER_POLICY_TITLE, 
   NEWSLETTER_POLICY_TEXT 
 } from "@/content/legal";
-import { sendMoreInfoEmail } from "@/actions/moreInfoActions";
+import { sendContactEmail } from "@/actions/contactActions";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
-import "./MoreInfoForm.scss";
+import "./ContactForm.scss";
 
 const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
 
-const MoreInfoForm= () => {
+const ContactForm = () => {
   const { appIsLoading, setAppIsLoading } = useAppContext();
   const { handleOpenModal } = useModalContext();
 
@@ -42,7 +42,7 @@ const MoreInfoForm= () => {
   const checkboxItems: CheckboxItem[] = [
     {
       key: "agreeToTerms",
-      labelId: "moreInfoFormTerms",
+      labelId: "contactFormTerms",
       labelText: "Terms",
       modalType: "privacy",
       spanStub: "Agree to our ",
@@ -53,7 +53,7 @@ const MoreInfoForm= () => {
     },
     {
       key: "agreeToNewsletter",
-      labelId: "moreInfoFormNewsletter",
+      labelId: "contactFormNewsletter",
       labelText: "Newsletter",
       modalType: "newsletter",
       spanStub: "Subscribe to our ",
@@ -107,7 +107,7 @@ const MoreInfoForm= () => {
     setAppIsLoading(true);
     
     try {
-      const { success, message } = await sendMoreInfoEmail({ name, email, phone, inquiry, subscribe: agreeToNewsletter });
+      const { success, message } = await sendContactEmail({ name, email, phone, inquiry, subscribe: agreeToNewsletter });
 
      if (!success) {
         toast.error(message);
@@ -150,24 +150,24 @@ const MoreInfoForm= () => {
   };
 
   return (
-    <article className="moreInfoForm__section">
+    <article className="contactForm__section">
       <form 
-        name="moreInfoForm"
-        className="moreInfoForm__form" 
+        name="contactForm"
+        className="contactForm__form" 
         onSubmit={handleSubmit}
         noValidate
       >
-        <div className="moreInfoForm__fields">
-          <div className="moreInfoForm__field moreInfoForm__field--name">
-            <label htmlFor="moreInfoFormName" className="moreInfoForm__label">
+        <div className="contactForm__fields">
+          <div className="contactForm__field contactForm__field--name">
+            <label htmlFor="contactFormName" className="contactForm__label">
               Name
             </label>
 
             <input 
-              id="moreInfoFormName"
+              id="contactFormName"
               type="text" 
               className={
-                `moreInfoForm__input moreInfoForm__input--name ${
+                `contactForm__input contactForm__input--name ${
                     initialFormCheck && !nameIsValid ? "invalid" : ""}`.trim()}
               name="name"
               value={name}
@@ -178,15 +178,15 @@ const MoreInfoForm= () => {
 
           </div>
 
-          <div className="moreInfoForm__field moreInfoForm__field--email">
-            <label htmlFor="moreInfoFormEmail" className="moreInfoForm__label">
+          <div className="contactForm__field contactForm__field--email">
+            <label htmlFor="contactFormEmail" className="contactForm__label">
               Email
             </label>
 
             <input
-              id="moreInfoFormEmail"
+              id="contactFormEmail"
               type="email" 
-              className={`moreInfoForm__input moreInfoForm__input--email ${
+              className={`contactForm__input contactForm__input--email ${
                 initialFormCheck && !emailIsValid ? "invalid" : ""}`.trim()}
               name="email"
               value={email}
@@ -196,16 +196,16 @@ const MoreInfoForm= () => {
             />
           </div>
 
-          <div className="moreInfoForm__field moreInfoForm__field--phone">
-            <label htmlFor="moreInfoFormPhone" className="moreInfoForm__label">
+          <div className="contactForm__field contactForm__field--phone">
+            <label htmlFor="contactFormPhone" className="contactForm__label">
               Phone
             </label>
 
             <input 
-              id="moreInfoFormPhone"
+              id="contactFormPhone"
               type="tel" 
               className={
-                `moreInfoForm__input moreInfoForm__input--phone
+                `contactForm__input contactForm__input--phone
                   ${initialFormCheck && !phoneIsValid ? "invalid" : ""}`.trim()} 
               autoComplete="tel"
               placeholder="Enter Phone (Optional)"
@@ -214,15 +214,15 @@ const MoreInfoForm= () => {
             />
           
           </div>
-          <div className="moreInfoForm__field moreInfoForm__field--inquiry">
-            <label htmlFor="moreInfoFormInquiry" className="moreInfoForm__label">
+          <div className="contactForm__field contactForm__field--inquiry">
+            <label htmlFor="contactFormInquiry" className="contactForm__label">
               Message
             </label>
 
             <textarea
-              id="moreInfoFormInquiry"
+              id="contactFormInquiry"
               className={
-                `moreInfoForm__input moreInfoForm__input--inquiry
+                `contactForm__input contactForm__input--inquiry
                   ${initialFormCheck && !inquiryIsValid ? "invalid" : ""}`.trim()} 
               placeholder="Enter Message"
               value={inquiry}
@@ -231,9 +231,9 @@ const MoreInfoForm= () => {
           
           </div>
         </div>
-        <div className="moreInfoForm__checkboxes">
+        <div className="contactForm__checkboxes">
 
-          <div className="moreInfoForm__checkboxes-inner">
+          <div className="contactForm__checkboxes-inner">
 
             {checkboxItems.map(({ 
               key, 
@@ -265,14 +265,14 @@ const MoreInfoForm= () => {
           </div>
         </div>
     
-        <div className="moreInfoForm__submit">
-          <label htmlFor="moreInfoFormSubmit" className="moreInfoForm__label">
+        <div className="contactForm__submit">
+          <label htmlFor="contactFormSubmit" className="contactForm__label">
             Submit
           </label>
             
           <button 
-            id="moreInfoFormSubmit"
-            className={`moreInfoForm__submitButton ${
+            id="contactFormSubmit"
+            className={`contactForm__submitButton ${
               !agreeToPrivacy || appIsLoading ? "disabled" : ""}`.trim()}
             type="submit"
             disabled={appIsLoading}
@@ -286,4 +286,4 @@ const MoreInfoForm= () => {
   );
 };
 
-export default MoreInfoForm;
+export default ContactForm;

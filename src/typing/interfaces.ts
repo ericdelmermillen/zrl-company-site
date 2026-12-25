@@ -91,7 +91,7 @@ interface IconProps {
   strokeClassName?: string;
 }
 
-interface MoreInfoTextContent {
+interface ContactTextPoint {
   titleShort: string;
   titleFull: string;
   description: string;
@@ -162,7 +162,7 @@ interface OpenModalOptions {
   inputs?: ModalInput[] | null;
 }
 
-interface SendMoreInfoEmailPayload {
+interface ContactEmailPayload {
   name: string;
   email: string;
   phone?: string | null;
@@ -202,7 +202,7 @@ export {
   type ClientLinkProps,
   type Social,
   type IconProps,
-  type MoreInfoTextContent,
+  type ContactTextPoint,
   type Bullet,
   type SolutionItem,
   type CheckboxItem,
@@ -212,7 +212,7 @@ export {
   type ExpertiseItem,
   type ModalInput,
   type OpenModalOptions,
-  type SendMoreInfoEmailPayload,
+  type ContactEmailPayload,
   type ActionResponse,
   type WallPaperProps,
   type WallPaperRowProps,

@@ -1,7 +1,7 @@
-import Process from "@/components/Process/Process";
+import Contact from "@/components/Contact/Contact";
 import Expertise from "@/components/Expertise/Expertise";
 import Hero from "@/components/Hero/Hero";
-import MoreInfo from "@/components/MoreInfo/MoreInfo";
+import Process from "@/components/Process/Process";
 import Solutions from "@/components/Solutions/Solutions";
 import Subscribe from "@/components/Subscribe/Subscribe";
 import Values from "@/components/Values/Values";
@@ -21,7 +21,7 @@ const HomePage = () => {
 
             {/* <Partners /> */}
     
-            <MoreInfo sectionNumber={++sectionNumber}/>
+            <Contact sectionNumber={++sectionNumber}/>
             <Solutions sectionNumber={++sectionNumber}/>
             <Process sectionNumber={++sectionNumber}/>
             <Expertise sectionNumber={++sectionNumber}/>

@@ -1,17 +1,15 @@
 "use server";
 
-import { type ActionResponse, type SendMoreInfoEmailPayload } from "@/typing/interfaces";
+import { type ActionResponse, type ContactEmailPayload } from "@/typing/interfaces";
 import { addSubscriber } from "@/actions/subscribeActions";
-import { FONT_SIZE_BODY, SPACING_SMALL, TEXT_COLOR } from "@/constants/stylingConstants";
+import { ADMIN_EMAIL_ADDRESS, COMPANY_NAME, FROM_EMAIL_ADDRESS } from "@/constants/company";
+import { FONT_SIZE_BODY, SPACING_SMALL, TEXT_COLOR } from "@/constants/styling";
 import { MORE_INFO_EMAIL_MESSAGE, MORE_INFO_EMAIL_SUBJECT } from "@/content/email";
 import { Resend } from "resend";
-import { buildMoreInfoEmailTemplate } from "@/templates/moreInfoEmailTemplate";
+import { buildContactEmailTemplate } from "@/templates/contactEmailTemplate";
 import { isValidEmail, splitOnNewLine, validatePhoneNumber } from "@/utils/utils";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY!;
-const FROM_EMAIL_ADDRESS = process.env.FROM_EMAIL_ADDRESS!;
-const ADMIN_EMAIL_ADDRESS = process.env.ADMIN_EMAIL_ADDRESS!;
-const COMPANY_NAME = process.env.NEXT_PUBLIC_COMPANY_NAME!;
 const FROM = `${COMPANY_NAME} <${FROM_EMAIL_ADDRESS}>`;
 
 const resend = new Resend(RESEND_API_KEY);
@@ -36,13 +34,13 @@ const buildParagraphsHtml = (paragraphs: string[]): string => {
     .join("");
 };
 
-const sendMoreInfoEmail = async ({
+const sendContactEmail = async ({
   name,
   email,
   phone = null,
   inquiry,
   subscribe = false
-}: SendMoreInfoEmailPayload): Promise<ActionResponse> => {
+}: ContactEmailPayload): Promise<ActionResponse> => {
   const trimmedName = name.trim();
   const trimmedInquiry = inquiry.trim();
 
@@ -86,7 +84,7 @@ const sendMoreInfoEmail = async ({
       from: FROM,
       to: email,
       subject: MORE_INFO_EMAIL_SUBJECT,
-      html: buildMoreInfoEmailTemplate(escapeHtml(greeting), buildParagraphsHtml(paragraphs)),
+      html: buildContactEmailTemplate(escapeHtml(greeting), buildParagraphsHtml(paragraphs)),
       text: [greeting, ...paragraphs].join("\n\n")
     });
 
@@ -104,9 +102,9 @@ const sendMoreInfoEmail = async ({
 
     return { success: true, message: "Thanks! Your message has been sent." };
   } catch(error) {
-    console.error("sendMoreInfoEmail failed:", error);
+    console.error("Contact Email sending failed:", error);
     return { success: false, message: "Your message couldn't be sent. Please try again." };
   }
 };
 
-export { sendMoreInfoEmail };
+export { sendContactEmail };

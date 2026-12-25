@@ -1,4 +1,8 @@
 import { 
+  COMPANY_NAME, 
+  FROM_EMAIL_ADDRESS 
+} from "@/constants/company";
+import { 
   BACKGROUND_COLOR, 
   BACKGROUND_LIGHT_COLOR, 
   BORDER_COLOR, 
@@ -13,13 +17,11 @@ import {
   TEXT_COLOR,
   TEXT_LIGHT_COLOR, 
   TEXT_MUTED_COLOR 
-} from "@/constants/stylingConstants";
+} from "@/constants/styling";
 import { COPYRIGHT } from "@/constants/copyright";
 
-const FROM_EMAIL_ADDRESS = process.env.FROM_EMAIL_ADDRESS!;
-const COMPANY_NAME = process.env.NEXT_PUBLIC_COMPANY_NAME!
 
-const buildMoreInfoEmailTemplate = (greeting: string, bodyContent: string) => `
+const buildContactEmailTemplate = (greeting: string, bodyContent: string) => `
   <html>
     <body style="margin: 0; padding: 0; font-family: ${FONT}, sans-serif; background-color: ${BACKGROUND_COLOR};">
 
@@ -54,7 +56,7 @@ const buildMoreInfoEmailTemplate = (greeting: string, bodyContent: string) => `
                     font-weight: ${FONT_WEIGHT};
                     letter-spacing: 0.5px;
                   ">
-                    Zidgy Road Labs
+                    ${COMPANY_NAME}
                   </h1>
                 </td>
               </tr>
@@ -135,6 +137,4 @@ const buildMoreInfoEmailTemplate = (greeting: string, bodyContent: string) => `
 `;
 
 
-export {
-  buildMoreInfoEmailTemplate
-};
+export { buildContactEmailTemplate };

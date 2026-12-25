@@ -1,14 +1,19 @@
-import { type Bullet, type Process } from "@/typing/interfaces";
-import { type ExpertiseItem } from "@/typing/interfaces";
-import { type MoreInfoTextContent } from "@/typing/interfaces";
-import { type SolutionItem } from "@/typing/interfaces";
-import { FaCloud, FaPlug } from "react-icons/fa6";
-import { FaLayerGroup } from "react-icons/fa6";
-import { FaDatabase } from "react-icons/fa6";
-import { MdSecurity } from "react-icons/md";
-import { MdSpeed } from "react-icons/md";
-import { FaMobileScreen } from "react-icons/fa6";
-import { FaPenToSquare } from "react-icons/fa6";
+import { 
+  type Bullet, 
+  type ContactTextPoint, 
+  type ExpertiseItem, 
+  type Process,
+  type SolutionItem
+} from "@/typing/interfaces";
+import { 
+  FaCloud, 
+  FaDatabase,
+  FaLayerGroup, 
+  FaMobileScreen,
+  FaPenToSquare,
+  FaPlug 
+} from "react-icons/fa6";
+import { MdSecurity, MdSpeed } from "react-icons/md";
 
 import solution_1 from "@/assets/images/solution_1.jpeg";
 import solution_2 from "@/assets/images/solution_2.jpeg";
@@ -17,7 +22,7 @@ import solution_4 from "@/assets/images/solution_4.jpeg";
 import process_1 from "@/assets/images/process_1.jpeg";
 import process_2 from "@/assets/images/process_2.jpeg";
 
-const moreInfoPoints: MoreInfoTextContent[] = [
+const contactPoints: ContactTextPoint[] = [
   {
     titleShort: "Workflow Fit:",
     titleFull: "Built Around Your Workflow:",
@@ -177,7 +182,7 @@ const NEWSLETTER_SIGNUP_SUCCESS_MESSAGE = "Newsletter subscription confirmation 
 
 export { 
   expertise,
-  moreInfoPoints,
+  contactPoints,
   processes,
   solutions,
   values,

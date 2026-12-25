@@ -25,7 +25,7 @@ const Hero= () => {
               {/* Build better, faster, smarter with software solutions crafted for your unique needs. */}
               From first call to launch, you work directly with the developer building your software.
             </p>
-            <a href="#moreInfo" className="hero__button">
+            <a href="#contact" className="hero__button">
               {/* LEARN MORE */}
               {/* LET'S TALK */}
               GET IN TOUCH
