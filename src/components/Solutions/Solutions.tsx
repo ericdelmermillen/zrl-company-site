@@ -20,13 +20,13 @@ const Solutions = ({ sectionNumber }: NumberedPageSection) => {
 
         <div className="solutions__container">
 
-          {solutions.map(({ img, shortTitle, fullTitle, text, tag, alt }, idx) =>
+          {solutions.map(({ img, titleShort, titleFull, text, tag, alt }, idx) =>
 
             <Solution 
               key={idx}
               img={img}
-              shortTitle={shortTitle}
-              fullTitle={fullTitle}
+              titleShort={titleShort}
+              titleFull={titleFull}
               text={text}
               tag={tag}
               alt={alt}

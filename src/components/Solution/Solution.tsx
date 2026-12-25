@@ -2,7 +2,7 @@ import Image from "next/image";
 import { type SolutionItem } from "@/typing/interfaces";
 import "./Solution.scss";
 
-const Solution = ({ img, shortTitle, fullTitle, text, tag, alt }: SolutionItem) => {
+const Solution = ({ img, titleShort, titleFull, text, tag, alt }: SolutionItem) => {
   return (
     <article className="solution">
       <div className="solution__inner">
@@ -15,8 +15,8 @@ const Solution = ({ img, shortTitle, fullTitle, text, tag, alt }: SolutionItem) 
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
           />
         </div>
-        <h3 className="solution__title solution__title--short">{shortTitle}</h3>
-        <h3 className="solution__title solution__title--full">{fullTitle}</h3>
+        <h3 className="solution__title solution__title--short">{titleShort}</h3>
+        <h3 className="solution__title solution__title--full">{titleFull}</h3>
         <p className="solution__text">{text}</p>
         <span className="solution__tag">{tag}</span>
       </div>

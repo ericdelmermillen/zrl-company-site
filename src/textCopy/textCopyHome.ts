@@ -1,7 +1,7 @@
 import { type Bullet } from "@/typing/interfaces";
 import { type Detail } from "@/typing/interfaces";
 import { type ExpertiseItem } from "@/typing/interfaces";
-import { type MoreInfoText } from "@/typing/interfaces";
+import { type MoreInfoTextContent } from "@/typing/interfaces";
 import { type SolutionItem } from "@/typing/interfaces";
 import { FaLightbulb, FaGlasses, FaGraduationCap, FaChartBar, FaCloud, FaPlug } from "react-icons/fa6";
 import { FaLayerGroup } from "react-icons/fa6";
@@ -38,7 +38,7 @@ import solution_4b from "@/assets/images/solution-4b.jpeg";
 import process_8 from "@/assets/images/process_8.jpeg";
 import process_9 from "@/assets/images/process_9.jpeg";
 
-const moreInfoPoints: MoreInfoText[] = [
+const moreInfoPoints: MoreInfoTextContent[] = [
   {
     titleShort: "Workflow Fit:",
     titleFull: "Built Around Your Workflow:",
@@ -57,8 +57,8 @@ const solutions: SolutionItem[] = [
     // img: solution_1a,
     // img: solution_1b,
     img: solution_1c,
-    shortTitle: "Custom Web Apps",
-    fullTitle: "Custom Web Applications",
+    titleShort: "Custom Web Apps",
+    titleFull: "Custom Web Applications",
     text: "We design and build full-stack web apps from scratch—handling user authentication, database architecture, and clean interfaces so you launch with software you own outright.",
     tag: "WEB APPS",
     alt: "Workspace showing a brand design system displayed on a desktop monitor, with color palettes, logo variations, and supporting materials arranged on a desk."
@@ -67,8 +67,8 @@ const solutions: SolutionItem[] = [
     // img: solution_2,
     // img: solution_2a,
     img: solution_2b,
-    shortTitle: "Rebuilds & Modernization",
-    fullTitle: "Rebuilds & Modernization",
+    titleShort: "Rebuilds & Modernization",
+    titleFull: "Rebuilds & Modernization",
     text: "We re-architect slow, brittle, or outgrown web apps into fast, maintainable modern software—upgrading your stack without disrupting live users or losing data.",
     tag: "MODERNIZATION",
     alt: "Person using a laptop and smartphone showing customer-facing web and mobile applications, with product browsing and ordering interfaces displayed on both screens."
@@ -80,8 +80,8 @@ const solutions: SolutionItem[] = [
     // img: solution_3c,
     // img: solution_3d,
     img: solution_3e,
-    shortTitle: "Internal Tools",
-    fullTitle: "Internal Tools & Admin Systems",
+    titleShort: "Internal Tools",
+    titleFull: "Internal Tools & Admin Systems",
     text: "We design and build internal dashboards, admin panels, and operational tools that replace clunky spreadsheets, reduce manual entry, and fit how your team actually works.",
     tag: "OPERATIONS",
     alt: "Internal business dashboard displayed on a desktop monitor, showing charts, task lists, and performance metrics in a modern workspace."
@@ -90,8 +90,8 @@ const solutions: SolutionItem[] = [
     // img: solution_4,
     // img: solution_4a,
     img: solution_4b,
-    shortTitle: "Workflow Automation",
-    fullTitle: "Workflow & System Automation",
+    titleShort: "Workflow Automation",
+    titleFull: "Workflow & System Automation",
     text: "We automate repetitive business processes and connect your existing databases, payment systems, and third-party tools—eliminating manual handoffs and keeping data in sync.",
     tag: "AUTOMATION",
     alt: "Desktop monitor displaying a sales and workflow automation dashboard with process flows, charts, and activity summaries in a modern workspace."

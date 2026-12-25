@@ -1,13 +1,13 @@
 import { type StaticImageData } from "next/image";
 import { 
-  type ReactNode,
-  type SetStateAction, 
   type Dispatch, 
   type MouseEvent,
-  type RefObject
+  type ReactNode,
+  type RefObject,
+  type SetStateAction, 
 } from "react";
 import { type IconType } from "react-icons";
-import { type CheckboxItemKey, type ModalType, type WallPaperVariants } from "./types";
+import { type ModalConfirmCallback, type CheckboxItemKey, type ModalType, type WallPaperVariants } from "./types";
 
 interface AppContextValue {
   appIsLoading: boolean;
@@ -30,16 +30,16 @@ interface ModalContextValue {
   modalType: ModalType | null;
   setModalType: Dispatch<SetStateAction<ModalType | null>>;
   modalTitle: string; 
-  setModalTitle: Dispatch<SetStateAction<string | "">>;
+  setModalTitle: Dispatch<SetStateAction<string>>;
   modalText: string;
-  setModalText: Dispatch<SetStateAction<string | "">>;
+  setModalText: Dispatch<SetStateAction<string>>;
   modalInitialFormCheck: boolean;
   setModalInitialFormCheck: Dispatch<SetStateAction<boolean>>;
   modalInputs: ModalInput[] | null;
   setModalInputs: Dispatch<SetStateAction<ModalInput[] | null>>;
-  modalConfirmCallback: ((inputValues?: Record<string, string>) => void) | null;
-  setModalConfirmCallback: Dispatch<SetStateAction<((inputValues?: Record<string, string>) => void) | null>>;
-  handleOpenModal: ({ modalType, modalTitle, modalText, inputs }: OpenModalOptions) => void;
+  modalConfirmCallback: ModalConfirmCallback | null;
+  setModalConfirmCallback: Dispatch<SetStateAction<ModalConfirmCallback | null>>;
+  handleOpenModal: (options: OpenModalOptions) => void;
   handleClearModal: () => void;
 };
 
@@ -91,7 +91,7 @@ interface IconProps {
   strokeClassName?: string;
 }
 
-interface MoreInfoText {
+interface MoreInfoTextContent {
   titleShort: string;
   titleFull: string;
   description: string;
@@ -105,26 +105,14 @@ interface Bullet {
 
 interface SolutionItem {
   img: StaticImageData | string;
-  shortTitle: string;
-  fullTitle: string;
+  titleShort: string;
+  titleFull: string;
   text: string;
   tag: string;
   alt: string;
 };
 
-interface CheckboxItem {
-  key: CheckboxItemKey;
-  labelId: string;
-  labelText: string;
-  modalType: ModalType;
-  spanStub: string;
-  spanLinkText: string;
-  isChecked: boolean;
-  setIsChecked: Dispatch<SetStateAction<boolean>>;
-  isValid: boolean;
-};
-
-type LabelledCheckboxProps = {
+interface LabelledCheckboxProps {
   labelId: string;
   labelText: string;
   isChecked: boolean;
@@ -135,6 +123,10 @@ type LabelledCheckboxProps = {
   spanLinkText: string;
   onSpanLinkClick: (modalType: ModalType) => void;
 };
+
+interface CheckboxItem extends Omit<LabelledCheckboxProps, "onSpanLinkClick"> {
+  key: CheckboxItemKey;
+}
 
 interface Detail {
   heading: string;
@@ -199,17 +191,6 @@ interface ShowHidePasswordProps {
   showPassword: boolean;
 };
 
-interface AuthCredentials {
-  email?: string;
-  password?: string;
-}
-
-interface AuthResponse {
-  success: boolean;
-  message: string;
-  userId?: number;
-}
-
 export {
   type AppContextValue,
   type ModalContextValue,
@@ -221,7 +202,7 @@ export {
   type ClientLinkProps,
   type Social,
   type IconProps,
-  type MoreInfoText,
+  type MoreInfoTextContent,
   type Bullet,
   type SolutionItem,
   type CheckboxItem,
@@ -236,6 +217,4 @@ export {
   type WallPaperProps,
   type WallPaperRowProps,
   type ShowHidePasswordProps,
-  type AuthCredentials,
-  type AuthResponse,
 };

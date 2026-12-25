@@ -12,7 +12,7 @@ import {
   PRIVACY_POLICY_TEXT, 
   NEWSLETTER_POLICY_TITLE, 
   NEWSLETTER_POLICY_TEXT 
-} from "@/textCopy/textCopyLegal";
+} from "@/textCopy/legal";
 import { sendMoreInfoEmail } from "@/actions/moreInfoActions";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";

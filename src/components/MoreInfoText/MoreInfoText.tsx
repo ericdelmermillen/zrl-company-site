@@ -7,8 +7,6 @@ const MoreInfoText = () => {
     <article className="moreInfoText">
       <div className="moreInfoText__inner">
         <h2 className="moreInfoText__heading">
-          {/* Tell Us What You're Building */}
-          {/* Let's Talk About Your Project */}
           Let's Get To Work
         </h2>
 

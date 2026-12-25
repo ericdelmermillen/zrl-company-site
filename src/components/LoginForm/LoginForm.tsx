@@ -2,7 +2,11 @@
 
 import { type SyntheticEvent, type ChangeEvent, useState } from "react";
 // import { loginUser } from "@/actions/authActions";
-import { isValidEmail, isValidPassword, staggerToastsByN } from "@/utils/utils";
+import { staggerToastsByN } from "@/utils/clientUtils";
+import { 
+  isValidEmail, 
+  // isValidPassword 
+} from "@/utils/utils";
 import ShowHidePassword from "@/components/ShowHidePassword/ShowHidePassword";
 import "./LoginForm.scss";
 import { toast } from "react-toastify";
@@ -36,7 +40,8 @@ const LoginForm  = () => {
   const handlePasswordChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
     const passwordValue: string = e ? e?.target.value : password;
 
-    const isValid: boolean = isValidPassword(passwordValue);
+    // const isValid: boolean = isValidPassword(passwordValue);
+    const isValid = true;
 
     setPassword(passwordValue);
     setPasswordIsValid(isValid);
