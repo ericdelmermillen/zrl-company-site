@@ -1,31 +1,31 @@
 import Image from "next/image";
-import { DetailProps } from "@/typing/interfaces";
+import { type ProcessItemProps } from "@/typing/interfaces";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
-import "./Detail.scss";
+import "./ProcessItem.scss";
 
-const Detail = ({
+const ProcessItem = ({
   heading,
   lead,
   bullets,
   img,
   idx,
   imgDesc
-}: DetailProps) => {
+}: ProcessItemProps) => {
 
   const isEven = idx % 2 === 0;
 
   return (
-    <div className={`detail ${!isEven && "detail--odd"}`} >
+    <div className={`processItem ${!isEven && "processItem--odd"}`} >
 
-      <div className={`detail__text ${isEven ? "detail__text--even" : "detail__text--odd"}`}>
-        <h3 className="detail__heading">
+      <div className={`processItem__text ${isEven ? "processItem__text--even" : "processItem__text--odd"}`}>
+        <h3 className="processItem__heading">
           {heading}
         </h3>
-        <p className="detail__lead">
+        <p className="processItem__lead">
           {lead}
         </p>
 
-        <ul className="detail__points">
+        <ul className="processItem__points">
           
           {bullets.map(({ headingShort, headingFull, blurb }, idx) => (
 
@@ -41,10 +41,10 @@ const Detail = ({
         </ul>
       </div>
 
-      <div className="detail__cardImage">
-        <div className="detail__imageBox">
+      <div className="processItem__cardImage">
+        <div className="processItem__imageBox">
           <Image
-            className="detail__image"
+            className="processItem__image"
             src={img}
             alt={imgDesc}
             fill
@@ -56,4 +56,4 @@ const Detail = ({
   );
 };
 
-export default Detail;
+export default ProcessItem;

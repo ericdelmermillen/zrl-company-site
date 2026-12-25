@@ -1,5 +1,4 @@
-import { type Bullet } from "@/typing/interfaces";
-import { type Detail } from "@/typing/interfaces";
+import { type Bullet, type Process } from "@/typing/interfaces";
 import { type ExpertiseItem } from "@/typing/interfaces";
 import { type MoreInfoTextContent } from "@/typing/interfaces";
 import { type SolutionItem } from "@/typing/interfaces";
@@ -66,7 +65,7 @@ const solutions: SolutionItem[] = [
   }
 ];
 
-const details: Detail[] = [
+const processes: Process[] = [
   {
     heading: "Plan & Build",
     lead: "Every project starts with understanding how your business actually runs. From there, we plan the right solution and build it with you, not just for you.",
@@ -83,7 +82,7 @@ const details: Detail[] = [
       },
     ],
     img: process_1,
-    imgDesc: "description of first details image"
+    imgDesc: "description of first process image"
   },
   {
     heading: "Launch & Support",
@@ -101,7 +100,7 @@ const details: Detail[] = [
       },
     ],
     img: process_2,
-    imgDesc: "description of second details image"
+    imgDesc: "description of second process image"
   }
 ];
 
@@ -177,9 +176,9 @@ const values: Bullet[] = [
 const NEWSLETTER_SIGNUP_SUCCESS_MESSAGE = "Newsletter subscription confirmation sent!"
 
 export { 
-  details,
   expertise,
   moreInfoPoints,
+  processes,
   solutions,
   values,
   NEWSLETTER_SIGNUP_SUCCESS_MESSAGE,

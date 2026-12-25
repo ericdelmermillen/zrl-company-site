@@ -1,4 +1,4 @@
-import Details from "@/components/Details/Details";
+import Process from "@/components/Process/Process";
 import Expertise from "@/components/Expertise/Expertise";
 import Hero from "@/components/Hero/Hero";
 import MoreInfo from "@/components/MoreInfo/MoreInfo";
@@ -23,7 +23,7 @@ const HomePage = () => {
     
             <MoreInfo sectionNumber={++sectionNumber}/>
             <Solutions sectionNumber={++sectionNumber}/>
-            <Details sectionNumber={++sectionNumber}/>
+            <Process sectionNumber={++sectionNumber}/>
             <Expertise sectionNumber={++sectionNumber}/>
             <Values sectionNumber={++sectionNumber}/>
             <Subscribe sectionNumber={++sectionNumber}/>

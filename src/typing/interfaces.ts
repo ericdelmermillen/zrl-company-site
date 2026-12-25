@@ -128,7 +128,7 @@ interface CheckboxItem extends Omit<LabelledCheckboxProps, "onSpanLinkClick"> {
   key: CheckboxItemKey;
 }
 
-interface Detail {
+interface Process {
   heading: string;
   lead: string;
   bullets: Bullet[];
@@ -136,7 +136,7 @@ interface Detail {
   imgDesc: string;
 }
 
-interface DetailProps extends Detail {
+interface ProcessItemProps extends Process {
   idx: number;
 }
 
@@ -207,8 +207,8 @@ export {
   type SolutionItem,
   type CheckboxItem,
   type LabelledCheckboxProps,
-  type Detail,
-  type DetailProps,
+  type Process,
+  type ProcessItemProps,
   type ExpertiseItem,
   type ModalInput,
   type OpenModalOptions,
