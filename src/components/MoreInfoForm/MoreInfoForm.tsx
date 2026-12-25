@@ -6,13 +6,13 @@ import { type ModalType } from "@/typing/types";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
 import { isValidEmail, validatePhoneNumber } from "@/utils/utils";
 import { scrollToTop, staggerToastsByN, } from "@/utils/clientUtils"
-import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/textCopy/textCopyHome";
+import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/content/home";
 import { 
   PRIVACY_POLICY_TITLE, 
   PRIVACY_POLICY_TEXT, 
   NEWSLETTER_POLICY_TITLE, 
   NEWSLETTER_POLICY_TEXT 
-} from "@/textCopy/legal";
+} from "@/content/legal";
 import { sendMoreInfoEmail } from "@/actions/moreInfoActions";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";

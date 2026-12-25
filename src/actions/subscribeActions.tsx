@@ -1,7 +1,7 @@
 "use server";
 
 import { type ActionResponse } from "@/typing/interfaces";
-import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/textCopy/textCopyHome";
+import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/content/home";
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY!;
 const NEWSLETTER_CONFIRM_URL = process.env.NEWSLETTER_CONFIRM_URL!;

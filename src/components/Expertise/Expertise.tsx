@@ -1,5 +1,5 @@
 import { type NumberedPageSection } from "@/typing/interfaces";
-import { expertise } from "@/textCopy/textCopyHome";
+import { expertise } from "@/content/home";
 import ExpertiseItem from "@/components/ExpertiseItem/ExpertiseItem";
 import "./Expertise.scss";
 

@@ -1,7 +1,7 @@
-import { solutions } from "@/textCopy/textCopyHome";
+import { type NumberedPageSection } from "@/typing/interfaces";
+import { solutions } from "@/content/home";
 import Solution from "@/components/Solution/Solution";
 import "./Solutions.scss";
-import { NumberedPageSection } from "@/typing/interfaces";
 
 const Solutions = ({ sectionNumber }: NumberedPageSection) => {
   const sectionClass = sectionNumber % 2 === 0

@@ -3,40 +3,20 @@ import { type Detail } from "@/typing/interfaces";
 import { type ExpertiseItem } from "@/typing/interfaces";
 import { type MoreInfoTextContent } from "@/typing/interfaces";
 import { type SolutionItem } from "@/typing/interfaces";
-import { FaLightbulb, FaGlasses, FaGraduationCap, FaChartBar, FaCloud, FaPlug } from "react-icons/fa6";
+import { FaCloud, FaPlug } from "react-icons/fa6";
 import { FaLayerGroup } from "react-icons/fa6";
 import { FaDatabase } from "react-icons/fa6";
-import { FaShieldHalved } from "react-icons/fa6";
 import { MdSecurity } from "react-icons/md";
-import { FaGaugeHigh } from "react-icons/fa6";
 import { MdSpeed } from "react-icons/md";
 import { FaMobileScreen } from "react-icons/fa6";
-import { FaUniversalAccess } from "react-icons/fa6";
 import { FaPenToSquare } from "react-icons/fa6";
 
-import { MdMonitor } from "react-icons/md";
-import { PiWifiMediumBold } from "react-icons/pi";
-import { TbSettingsFilled } from "react-icons/tb";
-import detailsImg_1 from "@/assets/images/details-1.jpg";
-import detailsImg_2 from "@/assets/images/details-2.jpg";
-import solution_1 from "@/assets/images/solution-1.jpg";
-import solution_1a from "@/assets/images/solution-1a.jpeg";
-import solution_1b from "@/assets/images/solution-1b.jpeg";
-import solution_1c from "@/assets/images/solution-1c.jpeg";
-import solution_2 from "@/assets/images/solution-2.jpg";
-import solution_2a from "@/assets/images/solution-2a.jpeg";
-import solution_2b from "@/assets/images/solution-2b.jpeg";
-import solution_3 from "@/assets/images/solution-3.jpg";
-import solution_3a from "@/assets/images/solution-3a.jpeg";
-import solution_3b from "@/assets/images/solution-3b.jpeg";
-import solution_3c from "@/assets/images/solution-3c.jpeg";
-import solution_3d from "@/assets/images/solution-3d.jpeg";
-import solution_3e from "@/assets/images/solution-3e.jpeg";
-import solution_4 from "@/assets/images/solution-4.jpg";
-import solution_4a from "@/assets/images/solution-4a.jpeg";
-import solution_4b from "@/assets/images/solution-4b.jpeg";
-import process_8 from "@/assets/images/process_8.jpeg";
-import process_9 from "@/assets/images/process_9.jpeg";
+import solution_1 from "@/assets/images/solution_1.jpeg";
+import solution_2 from "@/assets/images/solution_2.jpeg";
+import solution_3 from "@/assets/images/solution_3.jpeg";
+import solution_4 from "@/assets/images/solution_4.jpeg";
+import process_1 from "@/assets/images/process_1.jpeg";
+import process_2 from "@/assets/images/process_2.jpeg";
 
 const moreInfoPoints: MoreInfoTextContent[] = [
   {
@@ -52,11 +32,8 @@ const moreInfoPoints: MoreInfoTextContent[] = [
 ];
 
 const solutions: SolutionItem[] = [
-    { 
-    // img: solution_1,
-    // img: solution_1a,
-    // img: solution_1b,
-    img: solution_1c,
+  { 
+    img: solution_1,
     titleShort: "Custom Web Apps",
     titleFull: "Custom Web Applications",
     text: "We design and build full-stack web apps from scratch—handling user authentication, database architecture, and clean interfaces so you launch with software you own outright.",
@@ -64,9 +41,7 @@ const solutions: SolutionItem[] = [
     alt: "Workspace showing a brand design system displayed on a desktop monitor, with color palettes, logo variations, and supporting materials arranged on a desk."
   },
   { 
-    // img: solution_2,
-    // img: solution_2a,
-    img: solution_2b,
+    img: solution_2,
     titleShort: "Rebuilds & Modernization",
     titleFull: "Rebuilds & Modernization",
     text: "We re-architect slow, brittle, or outgrown web apps into fast, maintainable modern software—upgrading your stack without disrupting live users or losing data.",
@@ -74,12 +49,7 @@ const solutions: SolutionItem[] = [
     alt: "Person using a laptop and smartphone showing customer-facing web and mobile applications, with product browsing and ordering interfaces displayed on both screens."
   },
   { 
-    // img: solution_3,
-    // img: solution_3a,
-    // img: solution_3b,
-    // img: solution_3c,
-    // img: solution_3d,
-    img: solution_3e,
+    img: solution_3,
     titleShort: "Internal Tools",
     titleFull: "Internal Tools & Admin Systems",
     text: "We design and build internal dashboards, admin panels, and operational tools that replace clunky spreadsheets, reduce manual entry, and fit how your team actually works.",
@@ -87,9 +57,7 @@ const solutions: SolutionItem[] = [
     alt: "Internal business dashboard displayed on a desktop monitor, showing charts, task lists, and performance metrics in a modern workspace."
   },
   { 
-    // img: solution_4,
-    // img: solution_4a,
-    img: solution_4b,
+    img: solution_4,
     titleShort: "Workflow Automation",
     titleFull: "Workflow & System Automation",
     text: "We automate repetitive business processes and connect your existing databases, payment systems, and third-party tools—eliminating manual handoffs and keeping data in sync.",
@@ -114,8 +82,7 @@ const details: Detail[] = [
         blurb: "Regular check-ins and early access to working software mean you give feedback while it's taking shape, not after it's finished.",
       },
     ],
-    // img: detailsImg_1,
-    img: process_8,
+    img: process_1,
     imgDesc: "description of first details image"
   },
   {
@@ -133,67 +100,55 @@ const details: Detail[] = [
         blurb: "Optional support plans cover fixes, security updates and new features as your business grows.",
       },
     ],
-    // img: detailsImg_2,
-    img: process_9,
+    img: process_2,
     imgDesc: "description of second details image"
   }
 ];
 
 const expertise: ExpertiseItem[] = [
   {
-    // Icon: FaLightbulb,
     Icon: FaLayerGroup,
     iconClassModifier: "full-stack",
     name: "Full-Stack Development",
     desc: "Every layer, from database to interface, built to work together with one point of contact."
   },
   {
-    // Icon: MdMonitor,
     Icon: FaDatabase,
     iconClassModifier: "database",
     name: "Database Design",
     desc: "Data structured to be fast, accurate and reliable as your records and your users grow."
   },
   {
-    // Icon: PiWifiMediumBold,
     Icon: FaPlug,
     iconClassModifier: "api",
     name: "Integrations & APIs",
     desc: "Your CRM, payment provider and third-party tools, connected so data flows without retyping."
   },
   {
-    // Icon: TbSettingsFilled,
     Icon: FaCloud,
     iconClassModifier: "cloud",
     name: "Cloud Deployment",
     desc: "Reliable hosting, automated deployments and backups that keep your software up and safe."
   },
   {
-    // Icon: FaGlasses,
-    // Icon: FaShieldHalved,
     Icon: MdSecurity,
     iconClassModifier: "security",
     name: "Access Control",
     desc: "Secure logins, user permissions and protected data, built in from the start, not bolted on."
   },
   {
-    // Icon: FaGraduationCap,
-    // Icon: FaGaugeHigh,
     Icon: MdSpeed,
     iconClassModifier: "performance",
     name: "Performance",
     desc: "Fast pages and lean code today, with architecture ready for continuous user growth."
   },
   {
-    // Icon: FaChartBar,
     Icon: FaMobileScreen,
     iconClassModifier: "responsive",
     name: "Responsive Interfaces",
     desc: "intuitive and responsive layouts that look and work equally well on any desktop, tablet or phone."
   },
   {
-    // Icon: FaCloud,
-    // Icon: FaUniversalAccess,
     Icon: FaPenToSquare,
     iconClassModifier: "content",
     name: "Content Management",

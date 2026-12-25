@@ -1,10 +1,10 @@
 "use server";
 
-import { Resend } from "resend";
 import { type ActionResponse, type SendMoreInfoEmailPayload } from "@/typing/interfaces";
 import { addSubscriber } from "@/actions/subscribeActions";
 import { FONT_SIZE_BODY, SPACING_SMALL, TEXT_COLOR } from "@/constants/stylingConstants";
-import { MORE_INFO_EMAIL_MESSAGE, MORE_INFO_EMAIL_SUBJECT } from "@/textCopy/textCopyEmails";
+import { MORE_INFO_EMAIL_MESSAGE, MORE_INFO_EMAIL_SUBJECT } from "@/content/email";
+import { Resend } from "resend";
 import { buildMoreInfoEmailTemplate } from "@/templates/moreInfoEmailTemplate";
 import { isValidEmail, splitOnNewLine, validatePhoneNumber } from "@/utils/utils";
 

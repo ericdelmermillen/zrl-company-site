@@ -1,4 +1,19 @@
-const PRIVACY_POLICY_TITLE = "Our Privacy Policy";
+const NEWSLETTER_POLICY_TITLE = "Newsletter";
+
+const NEWSLETTER_POLICY_TEXT = `
+  Subscribe to the Zidgy Road Labs newsletter to receive tips on automation, internal tools, and modern web apps, along with occasional updates about what we are building, new services, company news, and other relevant announcements related to our work.
+
+  Our goal is to keep these emails useful, concise, and relatively infrequent. At this time, we expect to send newsletter updates about once per month, although the exact timing may vary depending on what we have to share.
+
+  By subscribing, you agree to receive these email communications from Zidgy Road Labs. After you sign up, we will send you an email asking you to confirm your subscription. You will not be added to our list until you click the confirmation link.
+
+  We use a service called Brevo to manage our list and send our newsletters. Your email address is stored with Brevo, and we can see whether our emails are opened and which links are clicked. See our Privacy Policy for details.
+
+  You can unsubscribe at any time by using the unsubscribe link included in every newsletter email, or by contacting us at privacy@zidgyroadlabs.com.
+  `;
+
+
+const PRIVACY_POLICY_TITLE = "Privacy Policy";
 
 const PRIVACY_POLICY_TEXT = `
   1. Introduction:
@@ -179,23 +194,102 @@ const PRIVACY_POLICY_TEXT = `
   Last Updated: 12/23/2026
   `;
 
-const NEWSLETTER_POLICY_TITLE = "Our Newsletter";
+const TERMS_OF_SERVICE_TITLE = "Terms of Service";
 
-const NEWSLETTER_POLICY_TEXT = `
-  Subscribe to the Zidgy Road Labs newsletter to receive tips on automation, internal tools, and modern web apps, along with occasional updates about what we are building, new services, company news, and other relevant announcements related to our work.
+const TERMS_OF_SERVICE_TEXT = `
+  1. Introduction:
 
-  Our goal is to keep these emails useful, concise, and relatively infrequent. At this time, we expect to send newsletter updates about once per month, although the exact timing may vary depending on what we have to share.
+  These Terms of Service (“Terms”) apply to your use of zidgyroadlabs.com (the “Site”), operated by Zidgy Road Labs (“we,” “us,” or “our”). By using the Site, you agree to these Terms. If you do not agree, please do not use the Site.
 
-  By subscribing, you agree to receive these email communications from Zidgy Road Labs. After you sign up, we will send you an email asking you to confirm your subscription. You will not be added to our list until you click the confirmation link.
+  2. Client Projects:
 
-  We use a service called Brevo to manage our list and send our newsletters. Your email address is stored with Brevo, and we can see whether our emails are opened and which links are clicked. See our Privacy Policy for details.
+  These Terms cover your use of the Site only. Any development, design, or consulting work we do for you is governed by a separate written agreement. If that agreement conflicts with these Terms, the agreement applies to that work.
 
-  You can unsubscribe at any time by using the unsubscribe link included in every newsletter email, or by contacting us at privacy@zidgyroadlabs.com.
+  Contacting us or submitting an inquiry does not create a client relationship or commit either of us to a project.
+
+  3. Site Content:
+
+  The Site provides general information about our business and services. We try to keep it accurate and current, but we do not guarantee that it is complete or free of errors. Descriptions of services, timelines, or results are not a quote, an offer, or a guarantee.
+
+  4. Acceptable Use:
+
+  When using the Site, you agree not to:
+
+  break any applicable law
+
+  submit false or misleading information, or impersonate another person or business
+
+  send spam or other unsolicited messages through our forms
+
+  attempt to gain unauthorized access to the Site or its systems
+
+  introduce malware, or disrupt or overload the Site
+
+  5. Intellectual Property:
+
+  The text, graphics, logos, design, and code on the Site belong to Zidgy Road Labs or its licensors and are protected by applicable intellectual property laws. You may view the Site and share links to it, but you may not copy, modify, or reuse its content for commercial purposes without our written permission.
+
+  6. Information You Send Us:
+
+  You are responsible for making sure that the information you send us is accurate and that you have the right to share it. You keep ownership of anything you submit, and you allow us to use it to respond to you and discuss your inquiry.
+
+  Please do not send confidential information through our contact form. If you need to share something sensitive, contact us first so we can arrange a suitable way to do so.
+
+  7. Newsletter:
+
+  Subscribing to our newsletter is optional, and you can unsubscribe at any time using the link in every newsletter email.
+
+  8. Privacy:
+
+  Our Privacy Policy explains how we collect, use, and protect your personal information.
+
+  9. Third-Party Links and Services:
+
+  The Site may link to or display content from websites and services we do not control. We are not responsible for their content, availability, or practices, and a link does not mean we endorse them.
+
+  10. Availability:
+
+  We may change, suspend, or discontinue any part of the Site at any time. We do not guarantee that the Site will always be available, secure, or free of errors.
+
+  11. Disclaimer of Warranties:
+
+  To the extent permitted by law, the Site is provided “as is” and “as available,” without warranties or conditions of any kind, whether express or implied.
+
+  12. Limitation of Liability:
+
+  To the extent permitted by law, Zidgy Road Labs is not liable for any indirect, incidental, special, or consequential damages, or for any loss of profits, revenue, data, or business, arising from your use of the Site or your inability to use it.
+
+  Nothing in these Terms limits any liability or consumer right that cannot be limited by law.
+
+  13. Governing Law:
+
+  These Terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there. Any dispute relating to these Terms will be handled by the courts of Ontario, unless applicable law gives you the right to bring it elsewhere.
+
+  14. Changes to These Terms:
+
+  We may update these Terms from time to time. When we do, we will post the updated version on this page and revise the “Last Updated” date. Your continued use of the Site after changes are posted means you accept the updated Terms.
+
+  15. General:
+
+  If any part of these Terms is found to be unenforceable, the rest will remain in effect.
+
+  16. Contact Us:
+
+  If you have questions about these Terms, please contact us at:
+
+  Zidgy Road Labs
+  Email: info@zidgyroadlabs.com
+
+  Effective Date: 11/03/2026
+
+  Last Updated: 12/23/2026
   `;
 
 export {
+  NEWSLETTER_POLICY_TITLE,
+  NEWSLETTER_POLICY_TEXT,
   PRIVACY_POLICY_TITLE,
   PRIVACY_POLICY_TEXT,
-  NEWSLETTER_POLICY_TITLE,
-  NEWSLETTER_POLICY_TEXT
+  TERMS_OF_SERVICE_TITLE,
+  TERMS_OF_SERVICE_TEXT
 };

@@ -1,4 +1,4 @@
-import { moreInfoPoints } from "@/textCopy/textCopyHome";
+import { moreInfoPoints } from "@/content/home";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
 import "./MoreInfoText.scss";
 

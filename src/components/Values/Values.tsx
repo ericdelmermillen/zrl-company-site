@@ -1,6 +1,6 @@
 import { type NumberedPageSection } from "@/typing/interfaces";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
-import { values } from "@/textCopy/textCopyHome";
+import { values } from "@/content/home";
 import "./Values.scss";
 
 // unlisted video on my youtube to embed: viewable and embeddable but not discoverable

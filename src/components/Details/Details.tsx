@@ -1,6 +1,6 @@
 import { type NumberedPageSection } from "@/typing/interfaces";
 import Detail from "@/components/Detail/Detail";
-import { details } from "@/textCopy/textCopyHome";
+import { details } from "@/content/home";
 import "./Details.scss";
 
 const Details = ({ sectionNumber }: NumberedPageSection) => {
