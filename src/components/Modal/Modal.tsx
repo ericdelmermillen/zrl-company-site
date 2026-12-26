@@ -1,11 +1,11 @@
 "use client";
 
 import { type SyntheticEvent, useRef, useEffect } from "react";
-import { useAppContext, useModalContext } from "@/hooks/hooks";
+import { useModalContext, useScrollPosition } from "@/hooks/hooks";
 import "./Modal.scss";
 
 const Modal= () => {
-  const { scrollYPos, getPrevScrollYPosValue } = useAppContext();
+  const { scrollYPos, prevScrollYPos }  = useScrollPosition();
   
   const { 
     showModal,
@@ -65,10 +65,10 @@ const Modal= () => {
 
   // useEffect to close modal on scroll
   useEffect(() => {
-    if (showModal && (getPrevScrollYPosValue() !== scrollYPos)) {
+    if (showModal && (prevScrollYPos !== scrollYPos)) {
       handleClearModal();
     }
-  }, [scrollYPos, getPrevScrollYPosValue]);
+  }, [scrollYPos, prevScrollYPos]);
 
   return (
     <div className={`modal ${showModal ? "show" : ""}`.trim()}>

@@ -12,16 +12,9 @@ import { type ModalConfirmCallback, type CheckboxItemKey, type ModalType, type W
 interface AppContextValue {
   appIsLoading: boolean;
   setAppIsLoading: Dispatch<SetStateAction<boolean>>;
-  scrollYPos: number;
-  setScrollYPos: Dispatch<SetStateAction<number>>;
-  getPrevScrollYPosValue: () => number;
-  isLoggedIn: boolean;
-  setIsLoggedIn: Dispatch<SetStateAction<boolean>>;
   showDropdownNav: boolean;
   setShowDropdownNav: Dispatch<SetStateAction<boolean>>;
   handleNavLinkClick: (href: string, isMobileView?: boolean) => void;
-  handleClearAppState: () => void;
-  handleLogoutUser: () => void;
 }
 
 interface ModalContextValue {

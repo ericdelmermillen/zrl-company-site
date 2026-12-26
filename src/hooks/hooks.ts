@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useContext } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
 import { 
   type AppContextValue, 
   type ModalContextValue, 
@@ -23,6 +23,48 @@ const useModalContext = (): ModalContextValue => {
     throw new Error("useModalContext must be used within a ModalContextProvider");
   }
   return context;
+};
+
+const useScrollPosition = () => {
+  const [ scrollPosition, setScrollPosition ] = useState({
+    scrollYPos: 0,
+    prevScrollYPos: 0
+  });
+
+  // useEffect to track the current and previous scroll positions, updating at most once per frame
+  useEffect(() => {
+    let animationFrameId: number | undefined;
+
+    const updateScrollPosition = () => {
+      const currentScrollY = window.scrollY;
+      animationFrameId = undefined;
+
+      setScrollPosition(prev => {
+        if (prev.scrollYPos === currentScrollY) {
+          return prev;
+        }
+
+        return { scrollYPos: currentScrollY, prevScrollYPos: prev.scrollYPos };
+      });
+    };
+
+    const handleScroll = () => {
+      if (animationFrameId === undefined) {
+        animationFrameId = requestAnimationFrame(updateScrollPosition);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrameId !== undefined) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
+  }, []);
+
+  return scrollPosition;
 };
 
 const useOutsideClick = ({
@@ -69,5 +111,6 @@ const useOutsideClick = ({
 export { 
   useAppContext,
   useModalContext,
+  useScrollPosition,
   useOutsideClick,
 };
