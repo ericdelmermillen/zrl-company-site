@@ -3,15 +3,12 @@
 import { useRef } from "react";
 import { useAppContext } from "@/hooks/hooks";
 import { navOptions } from "@/constants/navOptions";
-import ClientLink from "@/components/ClientLink/ClientLink";
 import NavItem from "@/components/NavItem/NavItem";
 import NavSocials from "@/components/NavSocials/NavSocials";
 import "./DropdownNav.scss";
-import LogoutButton from "../LogoutButton/LogoutButton";
 
 const DropdownNav = () => {
   const {
-    isLoggedIn,
     showDropdownNav,
     setShowDropdownNav,
     handleNavLinkClick
@@ -50,27 +47,10 @@ const DropdownNav = () => {
               
             )}
 
-              {isLoggedIn
 
-                ? (
-                    <>
-                      <ClientLink
-                        className="dropdownNav__item"
-                        href="/admin"
-                        >
-                        <span className="dropdownNav__link">
-                          ADMIN
-                        </span>
-                      </ClientLink>
-                      <LogoutButton />
-                    </>
-                  )
-                : (
-                  <li className="dropdownNav__item">
-                    <NavSocials />
-                  </li>
-                  )
-              }
+            <li className="dropdownNav__item">
+              <NavSocials />
+            </li>
 
           </ul>
         </div>

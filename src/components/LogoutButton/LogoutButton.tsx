@@ -1,14 +1,14 @@
-import { useAppContext } from "@/hooks/hooks";
+// import { useAppContext } from "@/hooks/hooks";
 import { BiLogOutCircle } from "react-icons/bi";
 import "./LogoutButton.scss";
 
 const LogoutButton = () => {
-  const { handleLogoutUser } = useAppContext();
+  // const { handleLogoutUser } = useAppContext();
 
   return (
     <button
       className="logoutButton"
-      onClick={handleLogoutUser}
+      // onClick={handleLogoutUser}
       type="button"
       aria-label="Logout"
     >

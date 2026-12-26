@@ -7,11 +7,9 @@ import Logo from "@/assets/icons/Logo";
 import NavItem from "@/components/NavItem/NavItem";
 import NavSocials from "@/components/NavSocials/NavSocials";
 import "./Nav.scss";
-import LogoutButton from "../LogoutButton/LogoutButton";
 
 const Nav = () => {
   const {
-    isLoggedIn,
     showDropdownNav,
     setShowDropdownNav,
     handleNavLinkClick
@@ -46,27 +44,10 @@ const Nav = () => {
             </NavItem>
 
           ))}
-          
-          {isLoggedIn 
 
-            ? (
-                <>
-                  <ClientLink 
-                    className="nav__link"
-                    href="/admin"
-                  >
-                    ADMIN
-                  </ClientLink>
-                  <LogoutButton />
-                </>
-              )
-
-            : (
-                <li className="nav__item">
-                  <NavSocials />
-                </li>
-              )
-          }
+          <li className="nav__item">
+            <NavSocials />
+          </li>
 
         </ul>
 
