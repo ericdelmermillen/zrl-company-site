@@ -32,7 +32,10 @@ const useOutsideClick = ({
   componentIsActive = true,
 }: UseOutsideClickProps) => {
   const handlerRef = useRef(onOutsideClick);
-  handlerRef.current = onOutsideClick;
+
+  useEffect(() => {
+    handlerRef.current = onOutsideClick;
+  }, [onOutsideClick]);
 
   useEffect(() => {
     if (!componentIsActive) {
@@ -60,7 +63,7 @@ const useOutsideClick = ({
     return () => {
       window.removeEventListener("click", handleDocumentClick, { capture: true });
     };
-  }, [componentIsActive, targetRef]);
+  }, [componentIsActive, targetRef, ignoredRef]);
 };
 
 export { 

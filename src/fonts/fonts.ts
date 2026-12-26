@@ -1,7 +1,5 @@
 import { Open_Sans, Poppins } from "next/font/google";
 
-// may want to experiment with fonts from designer
-
 const openSans = Open_Sans({
   subsets: ["latin"],
   variable: "--body-font",

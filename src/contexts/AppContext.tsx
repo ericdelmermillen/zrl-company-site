@@ -16,10 +16,8 @@ import {
   type AppContextValue, 
 } from "@/typing/interfaces";
 import { addClassToDiv, scrollToTop } from "@/utils/clientUtils";
-import { NAV_CLICK_DELAY } from "@/constants/settings";
+import { MIN_LOADING_INTERVAL, NAV_CLICK_DELAY } from "@/constants/settings";
 import { toast } from "react-toastify";
-
-const MIN_LOADING_INTERVAL = parseInt(process.env.NEXT_PUBLIC_MIN_LOADING_INTERVAL || "250", 10);
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
