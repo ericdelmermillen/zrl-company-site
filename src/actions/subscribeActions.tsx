@@ -9,6 +9,8 @@ const BREVO_LIST_ID = parseInt(process.env.BREVO_LIST_ID ?? "", 10);
 const BREVO_DOI_TEMPLATE_ID = parseInt(process.env.BREVO_DOI_TEMPLATE_ID ?? "", 10);
 const BREVO_DOI_URL = "https://api.brevo.com/v3/contacts/doubleOptinConfirmation";
 
+
+
 const addSubscriber = async (email: string): Promise<ActionResponse> => {
   try {
     const response = await fetch(BREVO_DOI_URL, {

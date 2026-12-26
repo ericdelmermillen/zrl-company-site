@@ -1,10 +1,11 @@
 import { type NumberedPageSection } from "@/typing/interfaces";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
 import { values } from "@/content/home";
+import { YOUTUBE_VIDEO_ID } from "@/constants/settings";
 import "./Values.scss";
 
 // unlisted video on my youtube to embed: viewable and embeddable but not discoverable
-const YOUTUBE_VIDEO_ID = process.env.NEXT_PUBLIC_YOUTUBE_VIDEO_ID || "";
+
 const embedUrl = YOUTUBE_VIDEO_ID
   ? `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?controls=1&mute=0&modestbranding=1&playsinline=1&rel=0`
   : null;

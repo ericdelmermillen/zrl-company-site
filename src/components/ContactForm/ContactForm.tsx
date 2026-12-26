@@ -17,8 +17,7 @@ import { sendContactEmail } from "@/actions/contactActions";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./ContactForm.scss";
-
-const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
+import { APP_ISLOADING_DELAY } from "@/constants/settings";
 
 const ContactForm = () => {
   const { appIsLoading, setAppIsLoading } = useAppContext();

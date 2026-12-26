@@ -4,14 +4,13 @@ import { type ChangeEvent, type SyntheticEvent, useState } from "react";
 import { type NumberedPageSection, type OpenModalOptions } from "@/typing/interfaces";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
 import { addSubscriber } from "@/actions/subscribeActions";
+import { APP_ISLOADING_DELAY } from "@/constants/settings";
 import { scrollToTop, staggerToastsByN } from "@/utils/clientUtils";
 import { isValidEmail } from "@/utils/utils";
 import { PRIVACY_POLICY_TEXT, PRIVACY_POLICY_TITLE } from "@/content/legal";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./Subscribe.scss";
-
-const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
 
 const Subscribe = ({ sectionNumber }: NumberedPageSection) => {
   const { appIsLoading, setAppIsLoading } = useAppContext();

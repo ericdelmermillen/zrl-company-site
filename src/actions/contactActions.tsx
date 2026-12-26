@@ -2,7 +2,7 @@
 
 import { type ActionResponse, type ContactEmailPayload } from "@/typing/interfaces";
 import { addSubscriber } from "@/actions/subscribeActions";
-import { ADMIN_EMAIL_ADDRESS, COMPANY_NAME, FROM_EMAIL_ADDRESS } from "@/constants/company";
+import { COMPANY_NAME, FROM_EMAIL_ADDRESS } from "@/constants/company";
 import { FONT_SIZE_BODY, SPACING_SMALL, TEXT_COLOR } from "@/constants/styling";
 import { MORE_INFO_EMAIL_MESSAGE, MORE_INFO_EMAIL_SUBJECT } from "@/content/email";
 import { Resend } from "resend";
@@ -10,6 +10,7 @@ import { buildContactEmailTemplate } from "@/templates/contactEmailTemplate";
 import { isValidEmail, splitOnNewLine, validatePhoneNumber } from "@/utils/utils";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY!;
+const ADMIN_EMAIL_ADDRESS = process.env.ADMIN_EMAIL_ADDRESS!;
 const FROM = `${COMPANY_NAME} <${FROM_EMAIL_ADDRESS}>`;
 
 const resend = new Resend(RESEND_API_KEY);

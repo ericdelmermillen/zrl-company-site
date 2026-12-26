@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   env: {
     RESEND_API_KEY: process.env.RESEND_API_KEY,
+    ADMIN_EMAIL_ADDRESS: process.env.ADMIN_EMAIL_ADDRESS,
 
     // Brevo newsletter variables
     BREVO_API_KEY: process.env.BREVO_API_KEY,

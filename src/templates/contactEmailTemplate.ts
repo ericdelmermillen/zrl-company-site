@@ -1,6 +1,7 @@
 import { 
   COMPANY_NAME, 
-  FROM_EMAIL_ADDRESS 
+  COPYRIGHT,
+  INFO_EMAIL_ADDRESS
 } from "@/constants/company";
 import { 
   BACKGROUND_COLOR, 
@@ -18,8 +19,6 @@ import {
   TEXT_LIGHT_COLOR, 
   TEXT_MUTED_COLOR 
 } from "@/constants/styling";
-import { COPYRIGHT } from "@/constants/copyright";
-
 
 const buildContactEmailTemplate = (greeting: string, bodyContent: string) => `
   <html>
@@ -82,7 +81,7 @@ const buildContactEmailTemplate = (greeting: string, bodyContent: string) => `
                   <table width="100%" cellpadding="0" cellspacing="0" border="0">
                     <tr>
                       <td align="center">
-                        <a href="mailto:${FROM_EMAIL_ADDRESS}" style="
+                        <a href="mailto:${INFO_EMAIL_ADDRESS}" style="
                           display: inline-block;
                           padding: 14px 32px;
                           background-color: ${PRIMARY_COLOR};

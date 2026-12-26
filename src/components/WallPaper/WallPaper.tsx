@@ -12,10 +12,10 @@ import {
   NOT_FOUND_ICON_OPTIONS,
 } from "@/constants/icons";
 import { getNumberOfColumnsByWindowWidth } from "@/utils/clientUtils";
+import { WALLPAPER_ICON_ROTATION_INTERVAL } from "@/constants/settings";
 import WallPaperRow from "@/components/WallPaperRow/WallPaperRow";
 import "./WallPaper.scss";
 
-const WALLPAPER_ICON_ROTATION_INTERVAL = parseInt(process.env.NEXT_PUBLIC_WALLPAPER_ICON_ROTATION_INTERVAL || "1000", 10);
 
 const NUMBER_OF_ROWS = 15;
 

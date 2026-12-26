@@ -3,10 +3,10 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, Suspense } from "react";
 import { useAppContext } from "@/hooks/hooks";
+import { APP_ISLOADING_DELAY } from "@/constants/settings";
 import { scrollToTop } from "@/utils/clientUtils";
 import { toast } from "react-toastify";
 
-const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
 const SUBSCRIBED_PARAM = "subscribed";
 
 const Watcher = () => {

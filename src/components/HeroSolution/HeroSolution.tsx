@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { HERO_SOLUTION_INTERVAL } from "@/constants/settings";
 import "./HeroSolution.scss";
-
-const HERO_SOLUTION_INTERVAL = parseInt(process.env.NEXT_PUBLIC_HERO_SOLUTION_INTERVAL || "2000", 10);
 
 const solutions: string[] = ["Automate", "Scale", "Simplify"];
 

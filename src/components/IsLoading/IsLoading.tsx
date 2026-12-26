@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useAppContext } from "@/hooks/hooks";
+import { APP_ISLOADING_DELAY } from "@/constants/settings";
 import "./IsLoading.scss";
-
-const APP_ISLOADING_DELAY = parseInt(process.env.NEXT_PUBLIC_APP_ISLOADING_DELAY || "500", 10);
 
 const IsLoading = () => {
   const { appIsLoading } = useAppContext();
