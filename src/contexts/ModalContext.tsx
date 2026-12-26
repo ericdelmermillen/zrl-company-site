@@ -3,13 +3,11 @@
 import { 
   type ChildrenProps, 
   type ModalContextValue,
-  type ModalInput,
   type OpenModalOptions
 } from "@/typing/interfaces";
 import { useState, useRef, useEffect, createContext } from "react";
 import { type ModalType } from "@/typing/types";
-
-const MIN_LOADING_INTERVAL = parseInt(process.env.NEXT_PUBLIC_MIN_LOADING_INTERVAL || "250", 10);
+import { MIN_LOADING_INTERVAL } from "@/constants/settings";
 
 const ModalContext = createContext<ModalContextValue | undefined>(undefined);
 
@@ -18,13 +16,14 @@ const ModalContextProvider = ({ children }: ChildrenProps) => {
   const [ modalType, setModalType ] = useState<ModalType | null>(null);
   const [ modalTitle, setModalTitle ] = useState<string>("");
   const [ modalText, setModalText ] = useState<string>("");
-  const [ modalInitialFormCheck , setModalInitialFormCheck ] = useState<boolean>(false);
-  const [ modalInputs, setModalInputs ] = useState<ModalInput[] | null>(null);
-  const [ modalConfirmCallback, setModalConfirmCallback ] = useState<(() => void) | null>(null);
 
   const modalTimeoutRef = useRef<number | null>(null);
 
-  const handleOpenModal = ({ modalType, modalTitle, modalText, inputs }: OpenModalOptions) => {
+  const handleOpenModal = ({ 
+    modalType, 
+    modalTitle, 
+    modalText, 
+  }: OpenModalOptions) => {
     if (modalTimeoutRef.current !== null) {
       clearTimeout(modalTimeoutRef.current);
       modalTimeoutRef.current = null;
@@ -34,7 +33,6 @@ const ModalContextProvider = ({ children }: ChildrenProps) => {
     setModalType(modalType);
     setModalTitle(modalTitle);
     setModalText(modalText);
-    setModalInputs(inputs || null);
   };
 
   const handleClearModal = (): void => {
@@ -43,9 +41,6 @@ const ModalContextProvider = ({ children }: ChildrenProps) => {
     }
     
     setShowModal(false);
-    setModalInitialFormCheck(false);
-    setModalConfirmCallback(null);
-    setModalInputs(null);
     
     modalTimeoutRef.current = window.setTimeout(() => {
       setModalTitle("");
@@ -66,19 +61,9 @@ const ModalContextProvider = ({ children }: ChildrenProps) => {
 
   const contextValues: ModalContextValue ={
     showModal, 
-    setShowModal,
     modalType, 
-    setModalType,
     modalTitle, 
-    setModalTitle,
     modalText, 
-    setModalText,
-    modalInitialFormCheck,
-    setModalInitialFormCheck,
-    modalInputs, 
-    setModalInputs,
-    modalConfirmCallback, 
-    setModalConfirmCallback,
     handleOpenModal,
     handleClearModal,
   };

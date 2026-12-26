@@ -11,8 +11,6 @@ const Modal= () => {
     showModal,
     modalTitle,
     modalText,
-    modalConfirmCallback,
-    modalInputs,
     handleClearModal
   } = useModalContext();
 
@@ -20,9 +18,6 @@ const Modal= () => {
 
   const handleSubmit = (e: SyntheticEvent<HTMLFormElement>): void => {
     e.preventDefault();
-    if (modalConfirmCallback) {
-      modalConfirmCallback();
-    }
   };
 
   // useEffect to clear modal on esc press
@@ -82,7 +77,7 @@ const Modal= () => {
 
           <div
             ref={modalTextRef}
-            className={`modal__text ${modalConfirmCallback ? "" : "modal__text--informational"}`.trim()}
+            className="modal__text"
           >
             {modalText
               .split("\n")
@@ -98,61 +93,18 @@ const Modal= () => {
                 >
                   {paragraph}
                 </p>
-              ))}
+            ))}
 
-            {modalInputs && modalInputs.length > 0 
-
-              ? (
-                  <form 
-                    id="modal-form"
-                    className="modal__inputs"
-                    onSubmit={handleSubmit}
-                  >
-                    {modalInputs.map(({ id, label, placeholder, ref, onChange }) => (
-                      
-                      <div key={id} className="modal__input-group">
-                        <label className="modal__label" htmlFor={id}>
-                          {label}
-                        </label>
-                        <input
-                          id={id}
-                          className="modal__input"
-                          ref={ref}
-                          placeholder={placeholder}
-                          onChange={onChange}
-                        />
-                      </div>
-
-                    ))}
-                  </form>
-                )
-              : null
-            }
           </div>
 
           <div className="modal__button-container">
-            
-            {modalConfirmCallback
-
-              ? (
-                  <button
-                    className="modal__button"
-                    type="submit"
-                    form="modal-form"
-                  >
-                    Send
-                  </button>
-                ) 
-              : null
-
-            }
 
             <button
               className="modal__button"
               type="button"
               onClick={handleClearModal}
             >
-              {modalConfirmCallback ? "Cancel" : "OK"}
+              OK
             </button>
           </div>
 
