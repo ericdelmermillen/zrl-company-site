@@ -3,7 +3,7 @@ import { type ChildrenProps } from "@/typing/interfaces";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { ModalContextProvider } from "@/contexts/ModalContext";
 import { openSans, poppins } from "@/fonts/fonts";
-import { ToastProvider } from "@/providers/ToastProvider";
+import { Toaster } from "@/components/Toaster/Toaster";
 import ColorThemeWrapper from "@/components/ColorThemeWrapper/ColorThemeWrapper";
 import Footer from "@/components/Footer/Footer";
 import IsLoading from "@/components/IsLoading/IsLoading";
@@ -27,7 +27,7 @@ const RootLayout = ({ children }: Readonly<ChildrenProps>) => {
           <ColorThemeWrapper>
             <ModalContextProvider>
               <RouteWatcher />
-              <ToastProvider />
+              <Toaster />
               <IsLoading />
               <Navbar />
               <Modal />
