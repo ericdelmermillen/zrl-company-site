@@ -15,12 +15,11 @@ const HomePage = () => {
         <Hero />
         <main className="homePage__main">
           <div className="homePage__content">
-            
-            {/* -- Partners carousel requires logos from client comapnies 
-              -- might rename to Clients or similar */}
-
+            {/* 
+                -- Partners carousel requires logos from client comapnies 
+                -- might rename to Clients or similar 
+            */}
             {/* <Partners /> */}
-    
             <Contact sectionNumber={++sectionNumber}/>
             <Solutions sectionNumber={++sectionNumber}/>
             <Process sectionNumber={++sectionNumber}/>

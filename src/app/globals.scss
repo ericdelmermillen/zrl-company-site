@@ -123,6 +123,8 @@ html {
 		--header-text-color: #f5f2e4;
 		--header-text-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
 		--header-text-shadow-lead: 0 3px 6px rgba(0, 0, 0, 0.65);
+		--not-found-text-shadow: 4px 4px 8px
+			color-mix(in srgb, var(--text-color) 25%, transparent);
 		--input-border: 1px solid
 			color-mix(in srgb, var(--text-color) 100%, transparent);
 		--loading-spinner-color: #ef7e25;
@@ -196,6 +198,8 @@ html {
 		--header-text-color: #eff0f1;
 		--header-text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
 		--header-text-shadow-lead: 0 3px 6px rgba(0, 0, 0, 0.5);
+		--not-found-text-shadow: 4px 4px 6px
+			color-mix(in srgb, var(--text-color) 15%, transparent);
 		--input-border: 1px solid
 			color-mix(in srgb, var(--text-color) 50%, transparent);
 		--loading-spinner-color: #ef7e25;

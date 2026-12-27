@@ -3,4 +3,23 @@
 
 .notFoundPage {
 	@include mx.page;
+
+	&__heading {
+		@include mx.headingGeneral;
+		& {
+			color: var(--accent-color);
+			font-size: var(--font-size-2xl);
+			margin-block: auto;
+			text-align: center;
+			text-shadow: var(--not-found-text-shadow);
+
+			@media (min-width: vars.$small-tablet) {
+				font-size: var(--font-size-3xl);
+			}
+
+			@media (min-width: vars.$tablet) {
+				font-size: var(--font-size-4xl);
+			}
+		}
+	}
 }

@@ -3,6 +3,7 @@ import { type ChildrenProps } from "@/typing/interfaces";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { ModalContextProvider } from "@/contexts/ModalContext";
 import { openSans, poppins } from "@/fonts/fonts";
+import { COMPANY_NAME, COMPANY_URL } from "@/constants/company";
 import { Toaster } from "@/components/Toaster/Toaster";
 import ColorThemeWrapper from "@/components/ColorThemeWrapper/ColorThemeWrapper";
 import Footer from "@/components/Footer/Footer";
@@ -46,8 +47,8 @@ const RootLayout = ({ children }: Readonly<ChildrenProps>) => {
 
 const metadata: Metadata = {
   title: {
-    default: "Zidgy Road Labs | Full-Stack Software Agency",
-    template: "%s | Zidgy Road Labs",
+    default: `${COMPANY_NAME} | Full-Stack Software Agency`,
+    template: `%s | ${COMPANY_NAME}`,
   },
   description:
     "Custom full-stack web application development, cloud architecture, and modern software solutions for startups and growing businesses.",
@@ -61,21 +62,21 @@ const metadata: Metadata = {
     "AWS",
     "Toronto Software Agency",
   ],
-  authors: [{ name: "Zidgy Road Labs", url: "https://zidgyroadlabs.com" }],
-  creator: "Zidgy Road Labs",
-  metadataBase: new URL("https://zidgyroadlabs.com"),
+  authors: [{ name: COMPANY_NAME, url: COMPANY_URL }],
+  creator: COMPANY_NAME,
+  metadataBase: new URL(COMPANY_URL),
   openGraph: {
-    title: "Zidgy Road Labs | Full-Stack Software Agency",
+    title: `${COMPANY_NAME} | Full-Stack Software Agency`,
     description:
       "Custom full-stack web application development, cloud architecture, and modern software solutions.",
-    url: "https://zidgyroadlabs.com",
-    siteName: "Zidgy Road Labs",
+    url: COMPANY_URL,
+    siteName: COMPANY_NAME,
     locale: "en_CA",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zidgy Road Labs | Full-Stack Software Agency",
+    title: `${COMPANY_NAME} | Full-Stack Software Agency`,
     description:
       "Custom full-stack web application development, cloud architecture, and modern software solutions.",
   },

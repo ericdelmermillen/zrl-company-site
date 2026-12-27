@@ -4,14 +4,12 @@ import "./NotFoundPage.scss";
 const NotFoundPage = () => {
   return (
     <div className="notFoundPage">
-      <br></br>
-      <br></br>
-      <br></br>
-      <br></br>
-      <br></br>
-      <h1 className="notFoundPage__heading">Not Found Page</h1>
+      <h1 className="notFoundPage__heading">
+        404
+        <br className="notFoundPage__break"/>
+        Page Not Found
+      </h1>
       <WallPaper variant="not-found" />
-      
     </div>
   );
 };
