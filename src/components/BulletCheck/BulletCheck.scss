@@ -32,25 +32,24 @@
 
 	&__heading {
 		@include mx.cardTitleHeading;
-
 		& {
 			margin-bottom: 0;
 		}
+	}
 
-		&--short {
-			display: block;
+	&__headingShort {
+		display: block;
 
-			@media (min-width: vars.$small-phone) {
-				display: none;
-			}
-		}
-
-		&--full {
+		@media (min-width: vars.$small-phone) {
 			display: none;
+		}
+	}
 
-			@media (min-width: vars.$small-phone) {
-				display: block;
-			}
+	&__headingFull {
+		display: none;
+
+		@media (min-width: vars.$small-phone) {
+			display: block;
 		}
 	}
 }

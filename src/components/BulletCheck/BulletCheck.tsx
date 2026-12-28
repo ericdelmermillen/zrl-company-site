@@ -11,11 +11,10 @@ const BulletCheck = ({ headingShort, headingFull, blurb }: Bullet) => {
       </i>
 
       <div className="bulletCheck__text">
-        <h3 className="bulletCheck__heading bulletCheck__heading--short">
-          {headingShort}
-        </h3>
-        <h3 className="bulletCheck__heading bulletCheck__heading--full">
-          {headingFull}
+        <h3 className="bulletCheck__heading">
+          {/*  bulletCheck__heading--short */}
+          <span className="bulletCheck__headingShort">{headingShort}</span>
+          <span className="bulletCheck__headingFull">{headingFull}</span>
         </h3>
         <p className="bulletCheck__blurb">
         {blurb}
