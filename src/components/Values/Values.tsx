@@ -1,4 +1,3 @@
-import { type NumberedPageSection } from "@/typing/interfaces";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
 import { values } from "@/content/home";
 import { YOUTUBE_VIDEO_ID } from "@/constants/settings";
@@ -12,13 +11,9 @@ const embedUrl = YOUTUBE_VIDEO_ID
 
 // console.log(YOUTUBE_VIDEO_ID)
 
-const Values = ({ sectionNumber }: NumberedPageSection) => {
-    const sectionClass = sectionNumber % 2 === 0
-    ? "values values--even"
-    : "values values--odd";
-
+const Values = () => {
   return (
-    <div id="values" className={sectionClass}>
+    <div id="values" className="values">
       <div className="values__inner">
         <h2 className="values__heading">
           Values

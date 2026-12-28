@@ -19,5 +19,12 @@
 
 	&__content {
 		@include mx.pageContent;
+		& > :nth-child(odd) {
+			background: var(--neutral-bg-1);
+		}
+
+		& > :nth-child(even) {
+			background: var(--neutral-bg-2);
+		}
 	}
 }

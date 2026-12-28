@@ -8,7 +8,6 @@ import Values from "@/components/Values/Values";
 import "./HomePage.scss";
 
 const HomePage = () => {
-  let sectionNumber = 0;
   return (
     <div className="homePage">
       <div className="homePage__inner">
@@ -20,12 +19,12 @@ const HomePage = () => {
                 -- might rename to Clients or similar 
             */}
             {/* <Partners /> */}
-            <Contact sectionNumber={++sectionNumber}/>
-            <Solutions sectionNumber={++sectionNumber}/>
-            <Process sectionNumber={++sectionNumber}/>
-            <Expertise sectionNumber={++sectionNumber}/>
-            <Values sectionNumber={++sectionNumber}/>
-            <Subscribe sectionNumber={++sectionNumber}/>
+            <Contact />
+            <Solutions />
+            <Process />
+            <Expertise />
+            <Values />
+            <Subscribe />
           </div>
         </main>
       </div>

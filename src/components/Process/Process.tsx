@@ -1,15 +1,10 @@
-import { type NumberedPageSection } from "@/typing/interfaces";
 import ProcessItem from "@/components/ProcessItem/ProcessItem";
 import { processes } from "@/content/home";
 import "./Process.scss";
 
-const Process = ({ sectionNumber }: NumberedPageSection) => {
-  const sectionClass = sectionNumber % 2 === 0
-    ? "process process--even"
-    : "process process--odd";
-  
+const Process = () => {  
   return (
-    <section id="process" className={sectionClass}>
+    <section id="process" className="process">
       <div className="process__inner">
         <h2 className="process__heading">
           Process

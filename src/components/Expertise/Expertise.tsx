@@ -1,15 +1,11 @@
-import { type NumberedPageSection } from "@/typing/interfaces";
 import { expertise } from "@/content/home";
 import ExpertiseItem from "@/components/ExpertiseItem/ExpertiseItem";
 import "./Expertise.scss";
 
-const Expertise = ({ sectionNumber }: NumberedPageSection) => {
-  const sectionClass = sectionNumber % 2 === 0
-    ? "expertise expertise--even"
-    : "expertise expertise--odd";
+const Expertise = () => {
   
   return (
-    <section id="expertise" className={sectionClass}>
+    <section id="expertise" className="expertise">
       <div className="expertise__inner">
         <h2 className="expertise__heading">
           Expertise
