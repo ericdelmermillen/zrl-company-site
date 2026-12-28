@@ -2,19 +2,5 @@
 @use "../../partials/_mixins" as mx;
 
 .heroSolution {
-	&__text {
-		&--short {
-			@media (min-width: vars.$tablet) {
-				display: none;
-			}
-		}
-
-		&--full {
-			display: none;
-
-			@media (min-width: vars.$tablet) {
-				display: inline-block;
-			}
-		}
-	}
+	opacity: 1;
 }

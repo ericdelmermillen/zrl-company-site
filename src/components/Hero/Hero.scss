@@ -40,6 +40,10 @@
 			background-position-x: center;
 			background-position-y: bottom;
 		}
+
+		@media (min-width: vars.$desktop) {
+			justify-content: flex-start;
+		}
 	}
 
 	&__accentBar {
@@ -51,7 +55,7 @@
 		}
 	}
 
-	&__left {
+	&__content {
 		align-items: center;
 		color: var(--header-text-color);
 		display: flex;
@@ -101,15 +105,6 @@
 		}
 	}
 
-	&__right {
-		display: none;
-
-		@media (min-width: vars.$desktop) {
-			display: block;
-			width: 50%;
-		}
-	}
-
 	&__heading {
 		font-family: var(--heading-font);
 		font-size: var(--text-header-heading-xs);
@@ -117,8 +112,6 @@
 		letter-spacing: var(--letter-spacing-3xl);
 		line-height: var(--line-height-sm);
 		text-shadow: var(--header-text-shadow);
-		text-wrap: nowrap;
-		white-space: wrap;
 
 		@media (min-width: vars.$small-phone) {
 			font-size: var(--text-header-heading-sm);
@@ -133,7 +126,7 @@
 		}
 	}
 
-	&__for {
+	&__to {
 		font-family: var(--heading-font);
 		font-size: var(--text-header-heading-xs);
 		font-weight: 600;
@@ -152,7 +145,7 @@
 		}
 	}
 
-	&__software {
+	&__custom {
 		display: none;
 
 		@media (min-width: vars.$tablet) {
