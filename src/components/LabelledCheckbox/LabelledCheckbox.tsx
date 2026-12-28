@@ -4,7 +4,6 @@ import "./LabelledCheckbox.scss";
 
 const LabelledCheckbox = ({
   labelId,
-  labelText,
   isChecked,
   setIsChecked,
   isValid,
@@ -14,38 +13,33 @@ const LabelledCheckbox = ({
   onSpanLinkClick,
  }: LabelledCheckboxProps) => {
 
-  const handleIsClickedChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setIsChecked(e.target.checked);
-  };
-
-  const handleStubClick = () => setIsChecked(!isChecked);
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => setIsChecked(e.target.checked);
   const handleSpanLinkClick = () => onSpanLinkClick(modalType);
 
   return (
     <div className="labelledCheckbox">
-      <label htmlFor={labelId} className="labelledCheckbox__label">
-        {labelText}
-      </label>
-
       <input
         id={labelId}
         type="checkbox"
+        aria-label={`${spanStub}${spanLinkText}`}
         className={`labelledCheckbox__input ${isValid ? "" : "invalid"}`.trim()}
         checked={isChecked}
-        onChange={handleIsClickedChange}
+        onChange={handleChange}
       />
-
-      <span 
-        className="labelledCheckbox__text"
-        onClick={handleStubClick}
-      >
-        {`${spanStub}`}
-        <span
+      <span className="labelledCheckbox__text">
+        <label 
+          htmlFor={labelId}
+          className="labelledCheckbox__label"
+        >
+          {spanStub}
+        </label>
+        <button
           className="labelledCheckbox__text-link"
           onClick={handleSpanLinkClick}
+          type="button"
         >
           {spanLinkText}
-        </span>
+        </button>
       </span>
     </div>
   );

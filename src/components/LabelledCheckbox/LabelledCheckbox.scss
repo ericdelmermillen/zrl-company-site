@@ -6,10 +6,6 @@
 	display: flex;
 	width: fit-content;
 
-	&__label {
-		@include mx.hiddenLabel;
-	}
-
 	&__text {
 		font-size: var(--font-size-sm);
 		letter-spacing: var(--letter-spacing-md);

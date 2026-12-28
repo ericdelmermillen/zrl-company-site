@@ -44,7 +44,6 @@ const ContactForm = () => {
     {
       key: "agreeToTerms",
       labelId: "contactFormTerms",
-      labelText: "Terms",
       modalType: "privacy",
       spanStub: "Agree to our ",
       spanLinkText: "Privacy Policy",
@@ -55,7 +54,6 @@ const ContactForm = () => {
     {
       key: "agreeToNewsletter",
       labelId: "contactFormNewsletter",
-      labelText: "Newsletter",
       modalType: "newsletter",
       spanStub: "Subscribe to our ",
       spanLinkText: "Newsletter",

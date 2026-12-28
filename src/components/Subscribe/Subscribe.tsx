@@ -138,7 +138,6 @@ const Subscribe = () => {
 
               <LabelledCheckbox 
                 labelId={"subscribeFormTerms"}
-                labelText={"privacy policy"}
                 isChecked={agreeToPrivacy}
                 setIsChecked={setAgreeToPrivacy}
                 isValid={initialFormCheck ? agreeToPrivacy : true}

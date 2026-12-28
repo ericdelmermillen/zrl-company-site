@@ -99,7 +99,6 @@ interface SolutionItem {
 
 interface LabelledCheckboxProps {
   labelId: string;
-  labelText: string;
   isChecked: boolean;
   setIsChecked: (value: boolean) => void;
   isValid: boolean;
