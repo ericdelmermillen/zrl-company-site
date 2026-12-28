@@ -25,7 +25,7 @@ const DropdownNav = () => {
       <nav 
         className={`dropdownNav ${showDropdownNav ? "tall" : "short"}`}
         aria-label="Mobile navigation"
-        aria-hidden={!showDropdownNav}
+        inert={!showDropdownNav}
       >
         <div ref={innerRef} className={`dropdownNav__inner ${showDropdownNav ? "tall" : ""}`}>
           <h2 className="sr-only">
