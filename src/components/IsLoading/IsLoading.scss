@@ -12,7 +12,9 @@
 	position: fixed;
 	top: 50%;
 	transform: translate(-50%, -50%);
-	transition: opacity 500ms ease;
+	transition:
+		opacity 500ms ease,
+		visibility 500ms;
 	visibility: hidden;
 	width: 4rem;
 	z-index: 8;
