@@ -26,8 +26,10 @@ const Watcher = () => {
   
   // useEffect to turn off loading on navigation after page load
   useEffect(() => {
+    let timeoutId: number | undefined;
+
     const handleLoad = () => {
-      setTimeout(() => {
+      timeoutId = window.setTimeout(() => {
         setAppIsLoading(false);
       }, APP_ISLOADING_DELAY);
     };
@@ -37,10 +39,12 @@ const Watcher = () => {
       handleLoad();
     } else {
       window.addEventListener("load", handleLoad);
-      return () => {
-        window.removeEventListener("load", handleLoad);
-      };
     }
+    
+    return () => {
+      window.removeEventListener("load", handleLoad);
+      clearTimeout(timeoutId);
+    };
   }, [pathname, searchParams, setAppIsLoading]);
   return null;
 };
