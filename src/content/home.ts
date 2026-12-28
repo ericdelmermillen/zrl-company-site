@@ -22,6 +22,10 @@ import solution_4 from "@/assets/images/solution_4.jpeg";
 import process_1 from "@/assets/images/process_1.jpeg";
 import process_2 from "@/assets/images/process_2.jpeg";
 
+const contactHeading = "Let's Get To Work";
+
+const contactLead = "No agency bloat or rigid templates—just custom web apps built around how you operate.";
+
 const contactPoints: ContactTextPoint[] = [
   {
     titleShort: "Workflow Fit:",
@@ -182,6 +186,8 @@ const NEWSLETTER_SIGNUP_SUCCESS_MESSAGE = "Newsletter subscription confirmation 
 
 export { 
   expertise,
+  contactHeading,
+  contactLead,
   contactPoints,
   processes,
   solutions,
