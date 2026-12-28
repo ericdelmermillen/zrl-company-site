@@ -1,6 +1,7 @@
 "use client";
 
 import { useAppContext } from "@/hooks/hooks";
+import { COMPANY_NAME } from "@/constants/company";
 import { navOptions } from "@/constants/navOptions";
 import ClientLink from "@/components/ClientLink/ClientLink";
 import Logo from "@/assets/icons/Logo";
@@ -26,6 +27,7 @@ const Nav = () => {
         <div className="nav__logo-box">
           <ClientLink href="/">
             <Logo className={"nav__logo"}/>
+            <span className="sr-only">{COMPANY_NAME}</span>
           </ClientLink>
         </div>
       
