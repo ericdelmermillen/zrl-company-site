@@ -1,17 +1,15 @@
-import React from "react";
+import { type LogoProps } from "@/typing/interfaces";
+import { 
+  ACCENT_COLOR_PRIMARY, 
+  ACCENT_COLOR_SECONDARY 
+} from "@/constants/company";
 
-interface LogoProps extends React.SVGProps<SVGSVGElement> {
-  neutralColor?: string;
-  accentPrimary?: string;
-  accentSecondary?: string;
-}
-
-const Logo_2: React.FC<LogoProps> = ({
+const Logo = ({
   neutralColor = "currentColor",
-  accentPrimary = "#ef7e25",
-  accentSecondary = "#ca5128",
+  accentPrimary = ACCENT_COLOR_PRIMARY,
+  accentSecondary = ACCENT_COLOR_SECONDARY,
   className,
-}) => {
+}: LogoProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -67,4 +65,4 @@ const Logo_2: React.FC<LogoProps> = ({
   );
 };
 
-export default Logo_2;
+export default Logo;

@@ -37,6 +37,12 @@ interface UseOutsideClickProps {
   componentIsActive?: boolean;
 }
 
+interface LogoProps extends React.SVGProps<SVGSVGElement> {
+  neutralColor?: string;
+  accentPrimary?: string;
+  accentSecondary?: string;
+}
+
 interface NavOption {
   id: number;
   name: string;
@@ -170,6 +176,7 @@ export {
   type ModalContextValue,
   type ChildrenProps,
   type UseOutsideClickProps,
+  type LogoProps,
   type NavOption,
   type NavItemProps,
   type NumberedPageSection,

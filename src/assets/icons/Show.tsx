@@ -1,6 +1,4 @@
-import { type FC } from "react";
 import { type IconProps } from "@/typing/interfaces";
-
 
 const Show = ({ className }: IconProps) => {
   return (
