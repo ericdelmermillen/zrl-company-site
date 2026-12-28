@@ -1,9 +1,10 @@
 "use client";
 
-import { type ChangeEvent, type SyntheticEvent, useState } from "react";
+import { type ChangeEvent, type SyntheticEvent, useState, useRef, useEffect } from "react";
 import { type CheckboxItem, type OpenModalOptions } from "@/typing/interfaces";
 import { type ModalType } from "@/typing/types";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
+import { APP_ISLOADING_DELAY } from "@/constants/settings";
 import { isValidEmail, validatePhoneNumber } from "@/utils/utils";
 import { scrollToTop, staggerToastsByN, } from "@/utils/clientUtils"
 import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/content/home";
@@ -17,7 +18,6 @@ import { sendContactEmail } from "@/actions/contactActions";
 import { toast } from "react-toastify";
 import LabelledCheckbox from "@/components/LabelledCheckbox/LabelledCheckbox";
 import "./ContactForm.scss";
-import { APP_ISLOADING_DELAY } from "@/constants/settings";
 
 const ContactForm = () => {
   const { appIsLoading, setAppIsLoading } = useAppContext();
@@ -32,6 +32,8 @@ const ContactForm = () => {
   const [ agreeToPrivacy, setAgreeToPrivacy ] = useState<boolean>(false);
 
   const [ initialFormCheck , setInitialFormCheck ] = useState<boolean>(false);
+
+  const timeoutRefId = useRef<number | null> (null)
 
   const nameIsValid = name.trim().length >= 2;
   const emailIsValid = isValidEmail(email);
@@ -126,11 +128,18 @@ const ContactForm = () => {
       setInitialFormCheck(false);
       setAgreeToPrivacy(false);
       setAgreeToNewsletter(false);
-      setTimeout(() => {
+
+      if (timeoutRefId.current) {
+        clearTimeout(timeoutRefId.current);
+      }
+
+      timeoutRefId.current = window.setTimeout(() => {
         scrollToTop();
       }, APP_ISLOADING_DELAY * 2);
+
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
+      console.error(error);
     } finally {
       setAppIsLoading(false);
     }
@@ -148,8 +157,17 @@ const ContactForm = () => {
     handleOpenModal(modalOptions);
   };
 
+  // useEffect to clear timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRefId.current) {
+        clearTimeout(timeoutRefId.current)
+      }
+    };
+  }, []);
+
   return (
-    <article className="contactForm__section">
+    <div className="contactForm__section">
       <form 
         name="contactForm"
         className="contactForm__form" 
@@ -203,6 +221,7 @@ const ContactForm = () => {
             <input 
               id="contactFormPhone"
               type="tel" 
+              name="phone"
               className={
                 `contactForm__input contactForm__input--phone
                   ${initialFormCheck && !phoneIsValid ? "invalid" : ""}`.trim()} 
@@ -220,6 +239,7 @@ const ContactForm = () => {
 
             <textarea
               id="contactFormInquiry"
+              name="inquiry"
               className={
                 `contactForm__input contactForm__input--inquiry
                   ${initialFormCheck && !inquiryIsValid ? "invalid" : ""}`.trim()} 
@@ -234,28 +254,11 @@ const ContactForm = () => {
 
           <div className="contactForm__checkboxes-inner">
 
-            {checkboxItems.map(({ 
-              key, 
-              labelId, 
-              labelText, 
-              isChecked, 
-              setIsChecked, 
-              isValid, 
-              modalType, 
-              spanStub,
-              spanLinkText
-            }) => (
+            {checkboxItems.map(({ key, ...item }) => (
 
               <LabelledCheckbox
                 key={key}
-                labelId={labelId}
-                labelText={labelText}
-                isChecked={isChecked}
-                setIsChecked={setIsChecked}
-                isValid={isValid}
-                modalType={modalType}
-                spanStub={spanStub}
-                spanLinkText={spanLinkText}
+                {...item}
                 onSpanLinkClick={handleSetModalData}
               />
 
@@ -281,7 +284,7 @@ const ContactForm = () => {
         </div>
 
       </form>
-    </article>
+    </div>
   );
 };
 
