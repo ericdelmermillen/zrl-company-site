@@ -2,6 +2,7 @@
 
 import { type SyntheticEvent, type ChangeEvent, useState } from "react";
 // import { loginUser } from "@/actions/authActions";
+import { useAppContext } from "@/hooks/hooks";
 import { staggerToastsByN } from "@/utils/clientUtils";
 import { 
   isValidEmail, 
@@ -16,37 +17,25 @@ const isSafari: boolean =
   !navigator.userAgent.toLowerCase().includes("chrome");
 
 const LoginForm  = () => {
-  const [ componentIsLoading, setComponentIsLoading ] = useState<boolean>(false);
   const [ email, setEmail ] = useState<string>("");
   const [ password, setPassword ] = useState<string>("");
   const [ showPassword, setShowPassword ] = useState<boolean>(false);
   const [ initialFormCheck, setInitialFormCheck ] = useState<boolean>(false);
-  const [ emailIsValid, setEmailIsValid ] = useState<boolean>(true);
-  const [ passwordIsValid, setPasswordIsValid ] = useState<boolean>(true);
+  
+  const { appIsLoading } = useAppContext();
+
+  const emailIsValid = isValidEmail(email);
+  const passwordIsValid = password.length > 0;
+
 
   const handleTogglePasswordVisibility = (): void => setShowPassword(prev => !prev);
 
-  const handleEmailChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
-    const emailValue: string = e ? e?.target.value : email;
-
-    const isValid: boolean = isValidEmail(emailValue);
-
-    setEmail(emailValue);
-    setEmailIsValid(isValid);
-
-    return isValid;
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement>)=> {
+    setEmail(e.target.value);
   };
 
-  const handlePasswordChange = (e?: ChangeEvent<HTMLInputElement>): boolean => {
-    const passwordValue: string = e ? e?.target.value : password;
-
-    // const isValid: boolean = isValidPassword(passwordValue);
-    const isValid = true;
-
-    setPassword(passwordValue);
-    setPasswordIsValid(isValid);
-
-    return isValid;
+  const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>)  => {
+    setPassword(e?.target.value);
   };
 
   const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>): Promise<void> => {
@@ -55,12 +44,12 @@ const LoginForm  = () => {
 
     let errors: number = 0;
 
-    if(!handleEmailChange()) {
+    if(!emailIsValid) {
       staggerToastsByN("Invalid email", "error", errors)
       errors += 1;
     };
 
-    if(!handlePasswordChange()) {
+    if(!passwordIsValid) {
       staggerToastsByN("Invalid password", "error", errors)
       errors += 1;
     };
@@ -73,7 +62,6 @@ const LoginForm  = () => {
     // on success serve toast, set isLogged in and redirect to /
     // loginUser({email, password});
     toast.success("Logged in. Redirecting...");
-
   };
 
   return (
@@ -165,8 +153,8 @@ const LoginForm  = () => {
           <div className="loginForm__submit">
             <button
               type="submit"
-              className={`loginForm__button ${componentIsLoading ? "disabled" : ""}`.trim()}
-              aria-busy={componentIsLoading}
+              className={`loginForm__button ${appIsLoading ? "disabled" : ""}`.trim()}
+              aria-busy={appIsLoading}
             >
               SUBMIT
             </button>
