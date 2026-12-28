@@ -1,3 +1,5 @@
+// "use client";
+
 // import { useAppContext } from "@/hooks/hooks";
 import { BiLogOutCircle } from "react-icons/bi";
 import "./LogoutButton.scss";
