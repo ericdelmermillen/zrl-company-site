@@ -1,4 +1,7 @@
+import { type MouseEvent } from "react";
 import { type NavItemProps } from "@/typing/interfaces";
+import { isModifiedClick } from "@/utils/clientUtils";
+import Link from "next/link";
 
 const NavItem = ({ 
   itemClassName, 
@@ -8,17 +11,24 @@ const NavItem = ({
   children
 }: NavItemProps) => {
 
-  const handleClick = () => onClick(href);
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (isModifiedClick(e)) {
+      return;
+    }
+
+    e.preventDefault();
+    onClick(href);
+  };
 
   return (
     <li className={itemClassName}>
-      <button
+      <Link
+        href={href}
         className={buttonClassName}
         onClick={handleClick}
-        type="button"
       >
         {children}
-      </button>
+      </Link>
     </li>
   );
 };
