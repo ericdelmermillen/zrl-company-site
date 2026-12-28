@@ -37,10 +37,11 @@
 	}
 
 	&__text {
+		box-shadow: var(--text-box-inset-shadow);
 		flex: 1 1 auto;
 		font-size: var(--font-size-sm);
 		letter-spacing: var(--letter-spacing-sm);
-		line-height: var(--line-height-lg);
+		line-height: var(--line-height-md);
 		margin-inline: auto;
 		min-height: 0;
 		overflow-x: hidden;
@@ -49,7 +50,6 @@
 		padding: 0.5rem;
 		margin-bottom: 2rem;
 		max-width: 25rem;
-		text-align: center;
 		text-align: start;
 		white-space: normal;
 		width: 100%;
@@ -57,13 +57,6 @@
 
 		@media (min-width: vars.$tablet) {
 			font-size: var(--font-size-base);
-		}
-
-		&--informational {
-			box-shadow: var(--text-box-inset-shadow);
-			line-height: var(--line-height-md);
-			max-width: 100%;
-			text-align: start;
 		}
 	}
 
@@ -76,26 +69,6 @@
 		&--numbered {
 			font-weight: 600;
 		}
-	}
-
-	&__inputs {
-		margin-top: 2rem;
-	}
-
-	&__label {
-		@include mx.hiddenLabel;
-	}
-
-	&__input-group {
-		margin-top: 1rem;
-
-		&:first-child {
-			margin-top: 0;
-		}
-	}
-
-	&__input {
-		@include mx.input;
 	}
 
 	&__button-container {

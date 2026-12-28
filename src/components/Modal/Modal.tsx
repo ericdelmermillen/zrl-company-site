@@ -1,11 +1,12 @@
 "use client";
 
-import { type SyntheticEvent, useRef, useEffect } from "react";
-import { useModalContext, useScrollPosition } from "@/hooks/hooks";
+import { useRef, useEffect } from "react";
+import { useModalContext } from "@/hooks/hooks";
+import { NUMBERED_LINE_REGEX } from "@/constants/regexes";
+import { splitOnNewLine } from "@/utils/utils";
 import "./Modal.scss";
 
 const Modal= () => {
-  const { scrollYPos, prevScrollYPos }  = useScrollPosition();
   
   const { 
     showModal,
@@ -15,10 +16,6 @@ const Modal= () => {
   } = useModalContext();
 
   const modalTextRef = useRef<HTMLDivElement | null>(null);
-
-  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>): void => {
-    e.preventDefault();
-  };
 
   // useEffect to clear modal on esc press
   useEffect(() => {
@@ -42,31 +39,29 @@ const Modal= () => {
 
   // useEffect to reset the scroll position of the Modal when the modal opens
   useEffect(() => {
-    let rafId: number;
     if (showModal && modalTextRef.current) {
-      rafId = requestAnimationFrame(() => {
-        if (modalTextRef.current) {
-          modalTextRef.current.scrollTop = 0;
-        }
-      });
+      modalTextRef.current.scrollTop = 0;
     }
-
-    return () => {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-      }
-    };
   }, [showModal]);
 
   // useEffect to close modal on scroll
   useEffect(() => {
-    if (showModal && (prevScrollYPos !== scrollYPos)) {
-      handleClearModal();
+    if (!showModal) {
+      return;
     }
-  }, [scrollYPos, prevScrollYPos]);
+
+    window.addEventListener("scroll", handleClearModal, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleClearModal);
+    };
+  }, [showModal, handleClearModal]);
 
   return (
-    <div className={`modal ${showModal ? "show" : ""}`.trim()}>
+    <div 
+      className={`modal ${showModal ? "show" : ""}`.trim()}
+      inert={!showModal}
+    >
       <div className="modal__overlay" onClick={handleClearModal} />
 
       <div className="modal__card">
@@ -76,17 +71,15 @@ const Modal= () => {
           </h2>
 
           <div
-            ref={modalTextRef}
             className="modal__text"
+            ref={modalTextRef}
           >
-            {modalText
-              .split("\n")
-              .filter(p => p.trim() !== "")
+            {splitOnNewLine(modalText)
               .map((paragraph, idx) => (
                 <p
                   key={idx}
                   className={`modal__paragraph ${
-                    /^\s*\d+[\.\):]?\s/.test(paragraph)
+                    NUMBERED_LINE_REGEX.test(paragraph)
                       ? "modal__paragraph--numbered"
                       : ""
                   }`.trim()}
