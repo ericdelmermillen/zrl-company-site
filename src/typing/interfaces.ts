@@ -120,9 +120,6 @@ interface Process {
   imgDesc: string;
 }
 
-interface ProcessItemProps extends Process {
-  idx: number;
-}
 
 interface ExpertiseItem {
   Icon: IconType;
@@ -183,7 +180,6 @@ export {
   type CheckboxItem,
   type LabelledCheckboxProps,
   type Process,
-  type ProcessItemProps,
   type ExpertiseItem,
   type OpenModalOptions,
   type ContactEmailPayload,

@@ -1,5 +1,5 @@
 import ProcessItem from "@/components/ProcessItem/ProcessItem";
-import { processes } from "@/content/home";
+import { processes, processHeading, processLead } from "@/content/home";
 import "./Process.scss";
 
 const Process = () => {  
@@ -7,22 +7,17 @@ const Process = () => {
     <section id="process" className="process">
       <div className="process__inner">
         <h2 className="process__heading">
-          Process
+          {processHeading}
         </h2>
         <p className="process__lead">
-          From First Call to Launch, and Beyond.
+          {processLead}
         </p>
 
-        {processes.map(({ heading, lead, img, imgDesc, bullets }, idx) => (
+        {processes.map((item, idx) => (
           
           <ProcessItem
             key={idx}
-            idx={idx}
-            heading={heading}
-            lead={lead}
-            bullets={bullets}
-            img={img}
-            imgDesc={imgDesc}
+            {...item}
           />
 
         ))}

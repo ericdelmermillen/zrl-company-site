@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { type ProcessItemProps } from "@/typing/interfaces";
+import { type Process } from "@/typing/interfaces";
 import BulletCheck from "@/components/BulletCheck/BulletCheck";
 import "./ProcessItem.scss";
 
@@ -8,16 +8,12 @@ const ProcessItem = ({
   lead,
   bullets,
   img,
-  idx,
   imgDesc
-}: ProcessItemProps) => {
-
-  const isEven = idx % 2 === 0;
+}: Process) => {
 
   return (
-    <div className={`processItem ${!isEven && "processItem--odd"}`} >
-
-      <div className={`processItem__text ${isEven ? "processItem__text--even" : "processItem__text--odd"}`}>
+    <div className="processItem">
+      <div className={`processItem__text`}>
         <h3 className="processItem__heading">
           {heading}
         </h3>

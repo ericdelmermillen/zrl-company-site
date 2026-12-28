@@ -73,6 +73,9 @@ const solutions: SolutionItem[] = [
   }
 ];
 
+const processHeading = "Process";
+const processLead = "From First Call to Launch, and Beyond.";
+
 const processes: Process[] = [
   {
     heading: "Plan & Build",
@@ -193,6 +196,8 @@ export {
   contactHeading,
   contactLead,
   contactPoints,
+  processHeading,
+  processLead,
   processes,
   solutions,
   values,

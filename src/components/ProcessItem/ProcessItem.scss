@@ -11,34 +11,22 @@
 
 	@media (min-width: vars.$large-tablet) {
 		flex-direction: row;
+		gap: 2rem;
 		margin-bottom: 1rem;
+
+		&:nth-of-type(even) {
+			flex-direction: row-reverse;
+			gap: 3rem;
+		}
 	}
 
 	@media (min-width: vars.$desktop) {
 		margin-bottom: 4rem;
 	}
 
-	&--odd {
-		@media (min-width: vars.$large-tablet) {
-			flex-direction: row-reverse;
-		}
-	}
-
 	&__text {
 		margin-bottom: 1rem;
 		width: 100%;
-
-		&--even {
-			@media (min-width: vars.$large-tablet) {
-				padding-inline-end: 2rem;
-			}
-		}
-
-		&--odd {
-			@media (min-width: vars.$large-tablet) {
-				padding-inline-start: 3rem;
-			}
-		}
 	}
 
 	&__heading {
