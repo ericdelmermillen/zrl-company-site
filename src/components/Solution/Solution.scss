@@ -30,19 +30,18 @@
 
 	&__title {
 		@include mx.cardTitleHeading;
-
-		&--short {
-			@media (min-width: vars.$small-phone) {
-				display: none;
-			}
-		}
-
-		&--full {
+	}
+	&__titleShort {
+		@media (min-width: vars.$small-phone) {
 			display: none;
+		}
+	}
 
-			@media (min-width: vars.$small-phone) {
-				display: block;
-			}
+	&__titleFull {
+		display: none;
+
+		@media (min-width: vars.$small-phone) {
+			display: block;
 		}
 	}
 

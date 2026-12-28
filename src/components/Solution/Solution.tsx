@@ -12,11 +12,13 @@ const Solution = ({ img, titleShort, titleFull, text, tag, alt }: SolutionItem) 
             src={img} 
             alt={alt}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 900px) 50vw, 100vw"
           />
         </div>
-        <h3 className="solution__title solution__title--short">{titleShort}</h3>
-        <h3 className="solution__title solution__title--full">{titleFull}</h3>
+        <h3 className="solution__title">
+          <span className="solution__titleShort">{titleShort}</span>
+          <span className="solution__titleFull">{titleFull}</span>
+        </h3>
         <p className="solution__text">{text}</p>
         <span className="solution__tag">{tag}</span>
       </div>

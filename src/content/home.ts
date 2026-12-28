@@ -32,11 +32,14 @@ const contactPoints: ContactTextPoint[] = [
     description: "Connect your software with the tools, CRMs, and payment systems you already use."
   },
   {
-    titleShort: "Direct Collaboration::",
+    titleShort: "Direct Collaboration:",
     titleFull: "Direct Developer Collaboration:",
     description: "Work directly with the developer designing, building, and deploying your application."
   },
 ];
+
+const solutionsHeading = "Solutions";
+const solutionsLead = "Software Built to Automate, Scale, and Simplify";
 
 const solutions: SolutionItem[] = [
   { 
@@ -115,7 +118,7 @@ const processes: Process[] = [
   }
 ];
 
-const expertiseHeading = "Let's Get To Work";
+const expertiseHeading = "Expertise";
 const expertiseLead = "What it Takes to Build it Right from Day One:";
 
 const expertiseItems: ExpertiseItem[] = [
@@ -159,7 +162,7 @@ const expertiseItems: ExpertiseItem[] = [
     Icon: FaMobileScreen,
     iconClassModifier: "responsive",
     name: "Responsive Interfaces",
-    desc: "intuitive and responsive layouts that look and work equally well on any desktop, tablet or phone."
+    desc: "Intuitive and responsive layouts that look and work equally well on any desktop, tablet or phone."
   },
   {
     Icon: FaPenToSquare,
@@ -199,6 +202,8 @@ export {
   processHeading,
   processLead,
   processes,
+  solutionsHeading,
+  solutionsLead,
   solutions,
   values,
   NEWSLETTER_SIGNUP_SUCCESS_MESSAGE,
