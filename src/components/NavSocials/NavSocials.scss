@@ -6,7 +6,7 @@
 	gap: 1.85rem;
 	justify-content: center;
 
-	&__social {
+	&__link {
 		align-items: center;
 		background: var(--accent-color);
 		border-radius: 50%;
@@ -27,6 +27,5 @@
 
 	&__icon {
 		fill: var(--nav-link-color);
-		margin-top: 0.35rem;
 	}
 }
