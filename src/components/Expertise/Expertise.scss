@@ -47,14 +47,5 @@
 		@media (min-width: vars.$medium-tablet) {
 			gap: 3rem;
 		}
-
-		// @media (min-width: vars.$large-tablet) {
-		// 	gap: 4rem;
-		// }
-
-		// @media (min-width: vars.$desktop) {
-		// 	grid-template-columns: repeat(4, 1fr);
-		// 	gap: 2rem;
-		// }
 	}
 }

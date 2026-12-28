@@ -23,7 +23,6 @@ import process_1 from "@/assets/images/process_1.jpeg";
 import process_2 from "@/assets/images/process_2.jpeg";
 
 const contactHeading = "Let's Get To Work";
-
 const contactLead = "No agency bloat or rigid templates—just custom web apps built around how you operate.";
 
 const contactPoints: ContactTextPoint[] = [
@@ -113,7 +112,10 @@ const processes: Process[] = [
   }
 ];
 
-const expertise: ExpertiseItem[] = [
+const expertiseHeading = "Let's Get To Work";
+const expertiseLead = "What it Takes to Build it Right from Day One:";
+
+const expertiseItems: ExpertiseItem[] = [
   {
     Icon: FaLayerGroup,
     iconClassModifier: "full-stack",
@@ -185,7 +187,9 @@ const values: Bullet[] = [
 const NEWSLETTER_SIGNUP_SUCCESS_MESSAGE = "Newsletter subscription confirmation sent!"
 
 export { 
-  expertise,
+  expertiseHeading,
+  expertiseLead,
+  expertiseItems,
   contactHeading,
   contactLead,
   contactPoints,
