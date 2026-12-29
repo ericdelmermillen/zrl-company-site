@@ -8,14 +8,6 @@
 		display: flex;
 		flex-direction: column;
 		padding-top: var(--section-top-padding);
-
-		&--odd {
-			background: var(--neutral-bg-1);
-		}
-
-		&--even {
-			background: var(--neutral-bg-2);
-		}
 	}
 
 	&__inner {

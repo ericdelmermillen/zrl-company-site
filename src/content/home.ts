@@ -192,6 +192,9 @@ const values: Bullet[] = [
 
 const NEWSLETTER_SIGNUP_SUCCESS_MESSAGE = "Newsletter subscription confirmation sent!"
 
+const subscribeHeading = "Stay In The Loop";
+const subscribeLead = "Tips on automation, internal tools and modern web apps, plus the occasional project update. No spam, unsubscribe anytime.";
+
 export { 
   expertiseHeading,
   expertiseLead,
@@ -207,4 +210,6 @@ export {
   solutions,
   values,
   NEWSLETTER_SIGNUP_SUCCESS_MESSAGE,
+  subscribeHeading,
+  subscribeLead,
  };
