@@ -147,6 +147,11 @@ interface ActionResponse {
   message: string;
 }
 
+
+interface ContactEmailResponse extends ActionResponse {
+  newsletter?: ActionResponse;
+}
+
 interface WallPaperProps {
   variant?: WallPaperVariants;
 }
@@ -184,6 +189,7 @@ export {
   type OpenModalOptions,
   type ContactEmailPayload,
   type ActionResponse,
+  type ContactEmailResponse,
   type WallPaperProps,
   type WallPaperRowProps,
   type ShowHidePasswordProps,

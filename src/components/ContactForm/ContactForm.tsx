@@ -4,10 +4,9 @@ import { type ChangeEvent, type SyntheticEvent, useState, useRef, useEffect } fr
 import { type CheckboxItem, type OpenModalOptions } from "@/typing/interfaces";
 import { type ModalType } from "@/typing/types";
 import { useAppContext, useModalContext } from "@/hooks/hooks";
-import { APP_ISLOADING_DELAY } from "@/constants/settings";
+import { APP_ISLOADING_DELAY, MIN_INQUIRY_CHAR_LENGTH } from "@/constants/settings";
 import { isValidEmail, validatePhoneNumber } from "@/utils/utils";
 import { scrollToTop, staggerToastsByN, } from "@/utils/clientUtils"
-import { NEWSLETTER_SIGNUP_SUCCESS_MESSAGE } from "@/content/home";
 import { 
   PRIVACY_POLICY_TITLE, 
   PRIVACY_POLICY_TEXT, 
@@ -38,7 +37,7 @@ const ContactForm = () => {
   const nameIsValid = name.trim().length >= 2;
   const emailIsValid = isValidEmail(email);
   const phoneIsValid = !phone || validatePhoneNumber(phone);
-  const inquiryIsValid = inquiry.trim().length >= 15;
+  const inquiryIsValid = inquiry.trim().length >= MIN_INQUIRY_CHAR_LENGTH;
 
   const checkboxItems: CheckboxItem[] = [
     {
@@ -60,7 +59,7 @@ const ContactForm = () => {
       isChecked: agreeToNewsletter,
       setIsChecked: setAgreeToNewsletter,
       isValid: true,
-    },
+    }
   ];
 
   const handleNameChange = (e: ChangeEvent<HTMLInputElement>)=> setName(e.target.value);
@@ -77,36 +76,42 @@ const ContactForm = () => {
     if(!emailIsValid) {
       staggerToastsByN("Email is invalid", "error", errors);
       errors++;
-    };
+    }
     
     if(!nameIsValid) {
       staggerToastsByN("Name is invalid", "error", errors);
       errors++;
-    };
+    }
     
     if(!phoneIsValid) {
       staggerToastsByN("Phone is invalid", "error", errors);
       errors++;
-    };
+    }
 
     if(!inquiryIsValid) {
       staggerToastsByN("Message is invalid", "error", errors);
       errors++;
-    };
+    }
     
     if(!agreeToPrivacy) {
       staggerToastsByN("Please agree to the Privacy Policy", "error", errors);
       errors++;
-    };
+    }
 
     if(errors) {
       return;
-    };
+    }
 
     setAppIsLoading(true);
     
     try {
-      const { success, message } = await sendContactEmail({ name, email, phone, inquiry, subscribe: agreeToNewsletter });
+      const { success, message, newsletter } = await sendContactEmail({ 
+        name, 
+        email, 
+        phone, 
+        inquiry, 
+        subscribe: agreeToNewsletter 
+      });
 
      if (!success) {
         toast.error(message);
@@ -115,8 +120,11 @@ const ContactForm = () => {
 
       staggerToastsByN(message, "success", 0)
 
-      if (agreeToNewsletter) {
-        staggerToastsByN(NEWSLETTER_SIGNUP_SUCCESS_MESSAGE, "success", 1);
+      if (newsletter) {
+        staggerToastsByN(newsletter.message, newsletter.success 
+          ? "success" 
+          : "error", 1
+        );
       }
 
       setName("");

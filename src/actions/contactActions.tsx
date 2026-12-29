@@ -1,13 +1,14 @@
 "use server";
 
-import { type ActionResponse, type ContactEmailPayload } from "@/typing/interfaces";
+import { type ContactEmailResponse, type ContactEmailPayload } from "@/typing/interfaces";
 import { addSubscriber } from "@/actions/subscribeActions";
+import { buildContactEmailTemplate } from "@/templates/contactEmailTemplate";
 import { COMPANY_NAME, FROM_EMAIL_ADDRESS } from "@/constants/company";
 import { FONT_SIZE_BODY, SPACING_SMALL, TEXT_COLOR } from "@/constants/styling";
+import { isValidEmail, splitOnNewLine, validatePhoneNumber } from "@/utils/utils";
+import { MIN_INQUIRY_CHAR_LENGTH } from "@/constants/settings";
 import { MORE_INFO_EMAIL_MESSAGE, MORE_INFO_EMAIL_SUBJECT } from "@/content/email";
 import { Resend } from "resend";
-import { buildContactEmailTemplate } from "@/templates/contactEmailTemplate";
-import { isValidEmail, splitOnNewLine, validatePhoneNumber } from "@/utils/utils";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY!;
 const ADMIN_EMAIL_ADDRESS = process.env.ADMIN_EMAIL_ADDRESS!;
@@ -41,17 +42,16 @@ const sendContactEmail = async ({
   phone = null,
   inquiry,
   subscribe = false
-}: ContactEmailPayload): Promise<ActionResponse> => {
+}: ContactEmailPayload): Promise<ContactEmailResponse> => {
   const trimmedName = name.trim();
   const trimmedInquiry = inquiry.trim();
 
-  const inputIsValid =
-    trimmedName.length >= 2 &&
-    isValidEmail(email) &&
-    (!phone || validatePhoneNumber(phone)) &&
-    trimmedInquiry.length >= 15;
+  const nameIsValid = trimmedName.length >= 2;
+  const emailIsValid = isValidEmail(email);
+  const phoneIsValid = !phone || validatePhoneNumber(phone);
+  const inquiryIsValid = trimmedInquiry.length >= MIN_INQUIRY_CHAR_LENGTH;
 
-  if(!inputIsValid) {
+  if (!nameIsValid || !emailIsValid || !phoneIsValid || !inquiryIsValid) {
     return { success: false, message: "Please check your details and try again." };
   }
 
@@ -93,15 +93,13 @@ const sendContactEmail = async ({
       console.error("Confirmation email error:", confirmation.error);
     }
 
-    if(subscribe) {
-      const subscriber = await addSubscriber(email);
+    const newsletter = subscribe ? await addSubscriber(email) : undefined;
 
-      if(!subscriber.success) {
-        console.error("Newsletter signup failed:", subscriber.message);
-      }
-    }
-
-    return { success: true, message: "Thanks! Your message has been sent." };
+    return { 
+      success: true, 
+      message: "Thanks! Your message has been sent.", 
+      newsletter
+    };
   } catch(error) {
     console.error("Contact Email sending failed:", error);
     return { success: false, message: "Your message couldn't be sent. Please try again." };
