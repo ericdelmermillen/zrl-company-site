@@ -4,13 +4,13 @@ import { AppContextProvider } from "@/contexts/AppContext";
 import { ModalContextProvider } from "@/contexts/ModalContext";
 import { openSans, poppins } from "@/fonts/fonts";
 import { COMPANY_NAME, COMPANY_URL } from "@/constants/company";
-import { Toaster } from "@/components/Toaster/Toaster";
 import ColorThemeWrapper from "@/components/ColorThemeWrapper/ColorThemeWrapper";
 import Footer from "@/components/Footer/Footer";
 import IsLoading from "@/components/IsLoading/IsLoading";
 import Modal from "@/components/Modal/Modal";
 import Navbar from "@/components/Navbar/Navbar";
 import RouteWatcher from "@/components/RouteWatcher/RouteWatcher";
+import Toaster from "@/components/Toaster/Toaster";
 import "./globals.scss";
 
 // *** need page for newsletter subscribe confirmation and unsubscribe (?)

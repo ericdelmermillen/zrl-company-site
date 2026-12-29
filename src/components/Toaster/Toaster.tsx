@@ -2,7 +2,6 @@
 
 import { useTheme } from "next-themes";
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 const Toaster = () => {
   const { resolvedTheme } = useTheme();
@@ -21,4 +20,4 @@ const Toaster = () => {
   );
 };
 
-export { Toaster };
+export default Toaster;
