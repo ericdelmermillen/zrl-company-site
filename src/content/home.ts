@@ -173,7 +173,7 @@ const expertiseItems: ExpertiseItem[] = [
 ];
 
 const valuesHeading = "Values";
-const valuesLead = "Values";
+const valuesLead = "The Promises Behind Every Project";
 
 const values: Bullet[] = [
   {
