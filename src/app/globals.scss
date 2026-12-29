@@ -192,19 +192,7 @@ html {
 		--placeholder-color: #adafaf;
 		--text-box-inset-shadow: inset 0 0 0.25rem
 			color-mix(in srgb, var(--text-color) 35%, transparent);
-		--text-color: #cbd5e1;
-		--text-color: #fff;
-
-		//
-
-		--text-color: #ffffff; // pure white
-		--text-color: #fafafa; // white, just off
-		--text-color: #fdfdfd; // almost pure
-		--text-color: #f9f9f9; // softer neutral
-		--text-color: #f7f7f7; // softest here
-
-		//
-
+		--text-color: #f7f7f7;
 		--toast-box-shadow:
 			0 2px 3px color-mix(in srgb, var(--text-color) 12%, transparent),
 			0 1px 3px color-mix(in srgb, var(--text-color) 15%, transparent);
