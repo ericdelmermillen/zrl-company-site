@@ -61,7 +61,7 @@ const sendContactEmail = async ({
     `Phone: ${phone || "Not provided"}`,
     `Newsletter: ${subscribe ? "Yes" : "No"}`,
     "",
-    trimmedInquiry
+    `Message:\n\n${trimmedInquiry}`
   ].join("\n");
 
   const greeting = `Hi ${trimmedName.split(" ")[0]},`;

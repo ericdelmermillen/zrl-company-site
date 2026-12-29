@@ -9,8 +9,6 @@ const BREVO_LIST_ID = parseInt(process.env.BREVO_LIST_ID ?? "", 10);
 const BREVO_DOI_TEMPLATE_ID = parseInt(process.env.BREVO_DOI_TEMPLATE_ID ?? "", 10);
 const BREVO_DOI_URL = "https://api.brevo.com/v3/contacts/doubleOptinConfirmation";
 
-
-
 const addSubscriber = async (email: string): Promise<ActionResponse> => {
   try {
     const response = await fetch(BREVO_DOI_URL, {
@@ -35,7 +33,7 @@ const addSubscriber = async (email: string): Promise<ActionResponse> => {
 
   } catch (error) {
     console.error("Brevo signup failed:", error);
-    return { success: false, message: "Something went wrong. Please try again." };
+    return { success: false, message: "Newsletter signup failed. Please try again." };
   }
 };
 
