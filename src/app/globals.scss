@@ -193,6 +193,23 @@ html {
 		--text-box-inset-shadow: inset 0 0 0.25rem
 			color-mix(in srgb, var(--text-color) 35%, transparent);
 		--text-color: #cbd5e1;
+		--text-color: #fff;
+
+		//
+
+		// --text-color: #f1f5f9; // bright, crisp
+		// --text-color: #f8fafc; // nearly white, faint blue
+		// --text-color: #eef2f7; // bright, slightly softer
+		// --text-color: #e8edf4; // middle ground
+		// --text-color: #e2e8f0; // soft, blue-tinted
+		// --text-color: #dbe3ed; // muted
+		// --text-color: #d5deea; // closest to the original
+		// --text-color: #f5f5f5; // plain gray, no tint *
+		// --text-color: #e5e7eb; // soft gray, barely cool
+		// --text-color: #f5f2e4; // warm cream *
+
+		//
+
 		--toast-box-shadow:
 			0 2px 3px color-mix(in srgb, var(--text-color) 12%, transparent),
 			0 1px 3px color-mix(in srgb, var(--text-color) 15%, transparent);
