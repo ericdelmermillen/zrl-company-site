@@ -1,8 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { useState, useEffect, memo } from "react";
-import { type ColorMode } from "@/typing/types";
 import { type IconType } from "react-icons";
 import { type WallPaperProps } from "@/typing/interfaces";
 import { 
@@ -12,19 +10,17 @@ import {
   NOT_FOUND_ICON_OPTIONS,
 } from "@/constants/icons";
 import { getNumberOfColumnsByWindowWidth } from "@/utils/clientUtils";
-import { WALLPAPER_ICON_ROTATION_INTERVAL } from "@/constants/settings";
+import { 
+  NUMBER_OF_WALLPAPER_ROWS, 
+  RESIZE_DEBOUNCE_DELAY, 
+  WALLPAPER_ICON_ROTATION_INTERVAL 
+} from "@/constants/settings";
 import WallPaperRow from "@/components/WallPaperRow/WallPaperRow";
 import "./WallPaper.scss";
 
-
-const NUMBER_OF_ROWS = 15;
-
 const WallPaper = memo(({ variant }: WallPaperProps) => {
-  const [ iconsMatrix, setIconsMatrix ] = useState<IconType[][]>([]);
-  const [ mounted, setMounted ] = useState<boolean>(false);
   const [ columns, setColumns ] = useState<number>(0);
-
-  const { resolvedTheme } = useTheme();
+  const [ iconsMatrix, setIconsMatrix ] = useState<IconType[][]>([]);
 
   const iconOptions = variant === "admin"
     ? ADMIN_ICON_OPTIONS
@@ -34,11 +30,8 @@ const WallPaper = memo(({ variant }: WallPaperProps) => {
     ? NOT_FOUND_ICON_OPTIONS
     : DEFAULT_ICON_OPTIONS;
 
-  const activeColorMode: ColorMode = mounted && resolvedTheme === "dark" ? "dark" : "light";
-
   // useEffect to set the initial number of columns on the client after hydration
   useEffect(() => {
-    setMounted(true);
     setColumns(getNumberOfColumnsByWindowWidth());
   }, []);
   
@@ -50,11 +43,8 @@ const WallPaper = memo(({ variant }: WallPaperProps) => {
       // Debounce to prevent thrashing matrix generation on every pixel drag
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
-        setColumns(prev => {
-          const next = getNumberOfColumnsByWindowWidth();
-          return prev === next ? prev : next; // Prevent state update if column count didn't change
-        });
-      }, 150);
+        setColumns(getNumberOfColumnsByWindowWidth());
+      }, RESIZE_DEBOUNCE_DELAY);
     };
 
     window.addEventListener("resize", handleResize);
@@ -72,7 +62,7 @@ const WallPaper = memo(({ variant }: WallPaperProps) => {
     }
 
     const buildMatrix = (): IconType[][] => {
-      return Array.from({ length: NUMBER_OF_ROWS }, () => {
+      return Array.from({ length: NUMBER_OF_WALLPAPER_ROWS }, () => {
         return Array.from({ length: columns }, () => {
           const randomIdx = Math.floor(Math.random() * iconOptions.length);
           return iconOptions[randomIdx];
@@ -81,13 +71,17 @@ const WallPaper = memo(({ variant }: WallPaperProps) => {
     };
 
     setIconsMatrix(buildMatrix());
+ 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     const interval: ReturnType<typeof setInterval> = setInterval(() => {
       setIconsMatrix(buildMatrix());
     }, WALLPAPER_ICON_ROTATION_INTERVAL);
 
     return () => clearInterval(interval);
-  }, [variant, columns]);
+  }, [iconOptions, columns]);
 
   return (
     <div className="wallpaper">
@@ -96,11 +90,8 @@ const WallPaper = memo(({ variant }: WallPaperProps) => {
 
           <WallPaperRow
             key={idx}
-            rowClassName={(idx + 1) % 2 === 0
-              ? "wallpaper__row wallpaper__row--even"
-              : "wallpaper__row wallpaper__row--odd"
-            }
-            itemClassName={`wallpaper__item ${activeColorMode === "dark" ? "dark" : "light"}`}
+            rowClassName="wallpaper__row"
+            itemClassName="wallpaper__item"
             iconClassName="wallpaper__icon"
             rowIcons={rowIcons}
           />

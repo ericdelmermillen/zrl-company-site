@@ -151,6 +151,7 @@ html {
 			0 1px 3px color-mix(in srgb, var(--text-color) 18%, transparent);
 		--toggle-ball: #f3f3f3;
 		--toggle-sky: #47478d;
+		--wallpaper-icon-opacity: 20%;
 	}
 
 	&[data-color-mode="dark"] {
@@ -197,6 +198,7 @@ html {
 			0 1px 3px color-mix(in srgb, var(--text-color) 15%, transparent);
 		--toggle-ball: #f3f3f3;
 		--toggle-sky: #47478d;
+		--wallpaper-icon-opacity: 18%;
 	}
 }
 
