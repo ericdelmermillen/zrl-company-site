@@ -172,6 +172,9 @@ const expertiseItems: ExpertiseItem[] = [
   }
 ];
 
+const valuesHeading = "Values";
+const valuesLead = "Values";
+
 const values: Bullet[] = [
   {
     headingShort: "No Surprises", 
@@ -208,6 +211,8 @@ export {
   solutionsHeading,
   solutionsLead,
   solutions,
+  valuesHeading,
+  valuesLead,
   values,
   NEWSLETTER_SIGNUP_SUCCESS_MESSAGE,
   subscribeHeading,
