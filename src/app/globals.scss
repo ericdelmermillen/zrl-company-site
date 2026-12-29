@@ -187,6 +187,41 @@ html {
 		--nav-link-color: #dcdcdd;
 		--neutral-bg-1: #131c2e;
 		--neutral-bg-2: #0c1528;
+
+		//
+		// 1 - slightly lifted
+		--neutral-bg-1: #172136;
+		--neutral-bg-2: #111a2d;
+
+		// 2 - navy, lighter *
+		--neutral-bg-1: #1c2740;
+		--neutral-bg-2: #151f35;
+
+		// 3 - navy, stronger banding *
+		// --neutral-bg-1: #1a2540;
+		// --neutral-bg-2: #0f182b;
+
+		// 4 - deep ink
+		// --neutral-bg-1: #0e1626;
+		// --neutral-bg-2: #09101d;
+
+		// 5 - slate *
+		// --neutral-bg-1: #1b2430;
+		// --neutral-bg-2: #151d28;
+
+		// 6 - teal navy *
+		// --neutral-bg-1: #12242c;
+		// --neutral-bg-2: #0d1c23;
+
+		// 7 - neutral charcoal
+		// --neutral-bg-1: #1c1e22;
+		// --neutral-bg-2: #16181b;
+
+		// 8 - warm charcoal
+		// --neutral-bg-1: #201d1c;
+		// --neutral-bg-2: #1a1716;
+
+		//
 		--page-box-shadow: 0 3px 4px
 			color-mix(in srgb, var(--text-color) 20%, transparent);
 		--placeholder-color: #adafaf;
