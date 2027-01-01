@@ -7,7 +7,7 @@ const DEFAULT_NUMBER_OF_COLUMNS = 12;
 
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: "smooth" });  
-  removeClassFromDiv("nav", "hide");
+  removeClassFromDiv("navbar", "hide");
 };
 
 const addClassToDiv = (divID: string, className: string) => {

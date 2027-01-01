@@ -3,6 +3,9 @@
 
 .notFoundPage {
 	@include mx.page;
+	& {
+		min-height: 200vh;
+	}
 
 	&__heading {
 		@include mx.headingGeneral;
